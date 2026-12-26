@@ -404,6 +404,32 @@ export declare class SyncRun extends UniffiAbstractObject implements SyncRunLike
     uniffiDestroy(): void;
     static instanceOf(obj_: any): obj_ is SyncRun;
 }
+/**
+ * A place in a view, which moves. Requests and answers are JSON.
+ */
+export interface ViewWalkLike {
+    ask(request: string, asyncOpts_?: {
+        signal: AbortSignal;
+    }): Promise<string>;
+}
+/**
+ * @deprecated Use `ViewWalkLike` instead.
+ */
+export type ViewWalkInterface = ViewWalkLike;
+/**
+ * A place in a view, which moves. Requests and answers are JSON.
+ */
+export declare class ViewWalk extends UniffiAbstractObject implements ViewWalkLike {
+    readonly [uniffiTypeNameSymbol] = "ViewWalk";
+    readonly [destructorGuardSymbol]: UniffiGcObject;
+    readonly [pointerLiteralSymbol]: UniffiHandle;
+    private constructor();
+    ask(request: string, asyncOpts_?: {
+        signal: AbortSignal;
+    }): Promise<string>;
+    uniffiDestroy(): void;
+    static instanceOf(obj_: any): obj_ is ViewWalk;
+}
 export interface MindooLike {
     /**
      * Returns the id of the file.
@@ -437,6 +463,12 @@ export interface MindooLike {
      * Inside of fields, parts of texts and lists, as `applyDocumentUpdate` in TypeScript has it.
      */
     changeDoc(db: string, id: string, update: string, asyncOpts_?: {
+        signal: AbortSignal;
+    }): Promise<void>;
+    /**
+     * Of this device. The databases stay as they are.
+     */
+    changePassword(old: string, next: string, asyncOpts_?: {
         signal: AbortSignal;
     }): Promise<void>;
     /**
@@ -692,6 +724,12 @@ export interface MindooLike {
     waitingDevices(asyncOpts_?: {
         signal: AbortSignal;
     }): Promise<Array<OwnDevice>>;
+    /**
+     * `options` is `{}` or has `category`, `only`, `ids` or `merge`.
+     */
+    walk(db: string, design: string, options: string, asyncOpts_?: {
+        signal: AbortSignal;
+    }): Promise<ViewWalkLike>;
     /**
      * For a file that comes piece by piece.
      */
@@ -743,6 +781,12 @@ export declare class Mindoo extends UniffiAbstractObject implements MindooLike {
         signal: AbortSignal;
     }): Promise<void>;
     /**
+     * Of this device. The databases stay as they are.
+     */
+    changePassword(old: string, next: string, asyncOpts_?: {
+        signal: AbortSignal;
+    }): Promise<void>;
+    /**
      * Of this database.
      */
     changes(db: string, asyncOpts_?: {
@@ -995,6 +1039,12 @@ export declare class Mindoo extends UniffiAbstractObject implements MindooLike {
     waitingDevices(asyncOpts_?: {
         signal: AbortSignal;
     }): Promise<Array<OwnDevice>>;
+    /**
+     * `options` is `{}` or has `category`, `only`, `ids` or `merge`.
+     */
+    walk(db: string, design: string, options: string, asyncOpts_?: {
+        signal: AbortSignal;
+    }): Promise<ViewWalkLike>;
     /**
      * For a file that comes piece by piece.
      */
@@ -1159,6 +1209,7 @@ declare const _default: Readonly<{
             lower(value: SyncResult, alloc: import("@ubjs/core").RustBufferAllocator): UniffiByteArray;
         };
         FfiConverterTypeSyncRun: FfiConverterObject<SyncRunLike>;
+        FfiConverterTypeViewWalk: FfiConverterObject<ViewWalkLike>;
     };
 }>;
 export default _default;

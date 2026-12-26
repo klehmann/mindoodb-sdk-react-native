@@ -303,6 +303,16 @@ const DEFINITIONS = {
             ret: FfiType.Void,
             hasRustCallStatus: true,
         },
+        "uniffi_mindoodb_rn_fn_clone_viewwalk": {
+            args: [FfiType.Handle],
+            ret: FfiType.Handle,
+            hasRustCallStatus: true,
+        },
+        "uniffi_mindoodb_rn_fn_free_viewwalk": {
+            args: [FfiType.Handle],
+            ret: FfiType.Void,
+            hasRustCallStatus: true,
+        },
         "uniffi_mindoodb_rn_fn_func_ask_to_join": {
             args: [FfiType.RustBuffer, FfiType.RustBuffer, FfiType.RustBuffer, FfiType.RustBuffer, FfiType.RustBuffer],
             ret: FfiType.Handle,
@@ -405,6 +415,11 @@ const DEFINITIONS = {
         },
         "uniffi_mindoodb_rn_fn_method_mindoo_change_doc": {
             args: [FfiType.Handle, FfiType.RustBuffer, FfiType.RustBuffer, FfiType.RustBuffer],
+            ret: FfiType.Handle,
+            hasRustCallStatus: false,
+        },
+        "uniffi_mindoodb_rn_fn_method_mindoo_change_password": {
+            args: [FfiType.Handle, FfiType.RustBuffer, FfiType.RustBuffer],
             ret: FfiType.Handle,
             hasRustCallStatus: false,
         },
@@ -658,6 +673,11 @@ const DEFINITIONS = {
             ret: FfiType.Handle,
             hasRustCallStatus: false,
         },
+        "uniffi_mindoodb_rn_fn_method_mindoo_walk": {
+            args: [FfiType.Handle, FfiType.RustBuffer, FfiType.RustBuffer, FfiType.RustBuffer],
+            ret: FfiType.Handle,
+            hasRustCallStatus: false,
+        },
         "uniffi_mindoodb_rn_fn_method_mindoo_write_file": {
             args: [FfiType.Handle, FfiType.RustBuffer, FfiType.RustBuffer, FfiType.RustBuffer, FfiType.RustBuffer],
             ret: FfiType.Handle,
@@ -670,6 +690,11 @@ const DEFINITIONS = {
         },
         "uniffi_mindoodb_rn_fn_method_syncrun_result": {
             args: [FfiType.Handle],
+            ret: FfiType.Handle,
+            hasRustCallStatus: false,
+        },
+        "uniffi_mindoodb_rn_fn_method_viewwalk_ask": {
+            args: [FfiType.Handle, FfiType.RustBuffer],
             ret: FfiType.Handle,
             hasRustCallStatus: false,
         },
@@ -779,6 +804,11 @@ const DEFINITIONS = {
             hasRustCallStatus: false,
         },
         "uniffi_mindoodb_rn_checksum_method_mindoo_change_doc": {
+            args: [],
+            ret: FfiType.UInt16,
+            hasRustCallStatus: false,
+        },
+        "uniffi_mindoodb_rn_checksum_method_mindoo_change_password": {
             args: [],
             ret: FfiType.UInt16,
             hasRustCallStatus: false,
@@ -1033,6 +1063,11 @@ const DEFINITIONS = {
             ret: FfiType.UInt16,
             hasRustCallStatus: false,
         },
+        "uniffi_mindoodb_rn_checksum_method_mindoo_walk": {
+            args: [],
+            ret: FfiType.UInt16,
+            hasRustCallStatus: false,
+        },
         "uniffi_mindoodb_rn_checksum_method_mindoo_write_file": {
             args: [],
             ret: FfiType.UInt16,
@@ -1044,6 +1079,11 @@ const DEFINITIONS = {
             hasRustCallStatus: false,
         },
         "uniffi_mindoodb_rn_checksum_method_syncrun_result": {
+            args: [],
+            ret: FfiType.UInt16,
+            hasRustCallStatus: false,
+        },
+        "uniffi_mindoodb_rn_checksum_method_viewwalk_ask": {
             args: [],
             ret: FfiType.UInt16,
             hasRustCallStatus: false,

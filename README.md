@@ -4,7 +4,7 @@ MindooDB is a database that people share: documents and files that are on the de
 through a server that cannot read them. This package has all of it for React Native, with its own small library inside. No other
 program has to run on the device, and no account with anybody is needed.
 
-> **Not public yet.** This repository is private and version 0.0.1 is for trying it out. Names may still change. All rights
+> **Not public yet.** This repository is private and version 0.0.2 is for trying it out. Names may still change. All rights
 > reserved, Mindoo GmbH; there is no licence for apps that are released.
 
 ## Add it to an app
@@ -12,7 +12,7 @@ program has to run on the device, and no account with anybody is needed.
 React Native with the new architecture (tested with 0.89), iOS 17, Android 8 (API level 26).
 
 ```sh
-npm install "git+https://github.com/klehmann/mindoodb-sdk-react-native.git#0.0.1" @ubjs/react-native@0.31.0-8
+npm install "git+https://github.com/klehmann/mindoodb-sdk-react-native.git#0.0.2" @ubjs/react-native@0.31.0-8
 cd ios && pod install
 ```
 
@@ -51,6 +51,8 @@ cd example && npm install && npm run android     # or: (cd ios && pod install) &
 
 ## Good to know
 
-- The library adds about 28 MB to an app for a phone.
+- The data is in the directory you name, as SQLite with SQLCipher. The password protects the private keys, from which the keys of
+  the databases come. [Where it is, the format, another password, backups](GUIDE.md#your-data-on-the-device).
+- The library adds about 29 MB to an app for a phone.
 - Everything runs on other threads; calls return promises and do not block JavaScript.
 - The types are in the package. `Tenant.database<Item>('…')` gives results the type of your documents.

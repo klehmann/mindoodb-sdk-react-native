@@ -1222,6 +1222,120 @@ const uniffiTypeSyncRunObjectFactory = (() => {
     };
 })();
 const FfiConverterTypeSyncRun = new FfiConverterObject(uniffiTypeSyncRunObjectFactory);
+/**
+ * A place in a view, which moves. Requests and answers are JSON.
+ */
+export class ViewWalk extends UniffiAbstractObject {
+    [uniffiTypeNameSymbol] = "ViewWalk";
+    [destructorGuardSymbol];
+    [pointerLiteralSymbol];
+    // No primary constructor declared for this class.
+    constructor(pointer) {
+        super();
+        this[pointerLiteralSymbol] = pointer;
+        this[destructorGuardSymbol] = uniffiTypeViewWalkObjectFactory.bless(pointer);
+    }
+    async ask(request, asyncOpts_) {
+        const __stack = uniffiIsDebug ? new Error().stack : undefined;
+        try {
+            return await uniffiRustCallAsync(
+            /*rustCaller:*/ uniffiCaller, 
+            /*rustFutureFunc:*/ () => {
+                return nativeModule().uniffi_mindoodb_rn_fn_method_viewwalk_ask(uniffiTypeViewWalkObjectFactory.clonePointer(this), FfiConverterString.lower(request, nativeModule().rustbuffer_alloc));
+            }, 
+            /*pollFunc:*/ nativeModule().ffi_mindoodb_rn_rust_future_poll_rust_buffer, 
+            /*cancelFunc:*/ nativeModule().ffi_mindoodb_rn_rust_future_cancel_rust_buffer, 
+            /*completeFunc:*/ nativeModule().ffi_mindoodb_rn_rust_future_complete_rust_buffer, 
+            /*freeFunc:*/ nativeModule().ffi_mindoodb_rn_rust_future_free_rust_buffer, 
+            // Async returns always go through the JS-side converter: the
+            // completed future's value is deserialized here by the
+            // per-callable return-type converter.
+            // Borrowed view over foreign memory: the call site owns the free,
+            // as on the sync paths. Unconditional — a no-op where buffers are
+            // already JS-owned.
+            /*liftFunc:*/ (__rb) => {
+                try {
+                    return FfiConverterString.lift(__rb);
+                }
+                finally {
+                    nativeModule().rustbuffer_free(__rb);
+                }
+            }, 
+            /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString), 
+            /*asyncOpts:*/ asyncOpts_, 
+            /*errorHandler:*/ FfiConverterTypeMindooError.lift.bind(FfiConverterTypeMindooError));
+        }
+        catch (__error) {
+            if (uniffiIsDebug && __error instanceof Error) {
+                __error.stack = __stack;
+            }
+            throw __error;
+        }
+    }
+    uniffiDestroy() {
+        const ptr = this[destructorGuardSymbol];
+        if (ptr !== undefined) {
+            const pointer = uniffiTypeViewWalkObjectFactory.pointer(this);
+            uniffiTypeViewWalkObjectFactory.freePointer(pointer);
+            uniffiTypeViewWalkObjectFactory.unbless(ptr);
+            delete this[destructorGuardSymbol];
+        }
+    }
+    static instanceOf(obj_) {
+        return uniffiTypeViewWalkObjectFactory.isConcreteType(obj_);
+    }
+}
+const uniffiTypeViewWalkObjectFactory = (() => {
+    /// <reference lib="es2021" />
+    const registry = uniffiFinalizationRegistry((heldValue) => {
+        uniffiTypeViewWalkObjectFactory.freePointer(heldValue);
+    });
+    return {
+        create(pointer) {
+            const instance = Object.create(ViewWalk.prototype);
+            instance[pointerLiteralSymbol] = pointer;
+            instance[destructorGuardSymbol] = this.bless(pointer);
+            instance[uniffiTypeNameSymbol] = "ViewWalk";
+            return instance;
+        },
+        bless(p) {
+            const ptr = {
+                p, // make sure this object doesn't get optimized away.
+                markDestroyed: () => undefined,
+            };
+            if (registry) {
+                registry.register(ptr, p, ptr);
+            }
+            return ptr;
+        },
+        unbless(ptr_) {
+            if (registry) {
+                registry.unregister(ptr_);
+            }
+        },
+        pointer(obj_) {
+            if (obj_[destructorGuardSymbol] === undefined) {
+                throw new UniffiInternalError.UnexpectedNullPointer();
+            }
+            return obj_[pointerLiteralSymbol];
+        },
+        clonePointer(obj_) {
+            const pointer = this.pointer(obj_);
+            return uniffiCaller.rustCall(
+            /*caller:*/ (callStatus) => nativeModule().uniffi_mindoodb_rn_fn_clone_viewwalk(pointer, callStatus), 
+            /*liftString:*/ FfiConverterString.lift);
+        },
+        freePointer(pointer) {
+            uniffiCaller.rustCall(
+            /*caller:*/ (callStatus) => nativeModule().uniffi_mindoodb_rn_fn_free_viewwalk(pointer, callStatus), 
+            /*liftString:*/ FfiConverterString.lift);
+        },
+        isConcreteType(obj_) {
+            return obj_[destructorGuardSymbol] && obj_[uniffiTypeNameSymbol] === "ViewWalk";
+        },
+    };
+})();
+const FfiConverterTypeViewWalk = new FfiConverterObject(uniffiTypeViewWalkObjectFactory);
 export class Mindoo extends UniffiAbstractObject {
     [uniffiTypeNameSymbol] = "Mindoo";
     [destructorGuardSymbol];
@@ -1402,6 +1516,33 @@ export class Mindoo extends UniffiAbstractObject {
             /*rustCaller:*/ uniffiCaller, 
             /*rustFutureFunc:*/ () => {
                 return nativeModule().uniffi_mindoodb_rn_fn_method_mindoo_change_doc(uniffiTypeMindooObjectFactory.clonePointer(this), FfiConverterString.lower(db, nativeModule().rustbuffer_alloc), FfiConverterString.lower(id, nativeModule().rustbuffer_alloc), FfiConverterString.lower(update, nativeModule().rustbuffer_alloc));
+            }, 
+            /*pollFunc:*/ nativeModule().ffi_mindoodb_rn_rust_future_poll_void, 
+            /*cancelFunc:*/ nativeModule().ffi_mindoodb_rn_rust_future_cancel_void, 
+            /*completeFunc:*/ nativeModule().ffi_mindoodb_rn_rust_future_complete_void, 
+            /*freeFunc:*/ nativeModule().ffi_mindoodb_rn_rust_future_free_void, 
+            /*liftFunc:*/ (_v) => { }, 
+            /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString), 
+            /*asyncOpts:*/ asyncOpts_, 
+            /*errorHandler:*/ FfiConverterTypeMindooError.lift.bind(FfiConverterTypeMindooError));
+        }
+        catch (__error) {
+            if (uniffiIsDebug && __error instanceof Error) {
+                __error.stack = __stack;
+            }
+            throw __error;
+        }
+    }
+    /**
+     * Of this device. The databases stay as they are.
+     */
+    async changePassword(old, next, asyncOpts_) {
+        const __stack = uniffiIsDebug ? new Error().stack : undefined;
+        try {
+            return await uniffiRustCallAsync(
+            /*rustCaller:*/ uniffiCaller, 
+            /*rustFutureFunc:*/ () => {
+                return nativeModule().uniffi_mindoodb_rn_fn_method_mindoo_change_password(uniffiTypeMindooObjectFactory.clonePointer(this), FfiConverterString.lower(old, nativeModule().rustbuffer_alloc), FfiConverterString.lower(next, nativeModule().rustbuffer_alloc));
             }, 
             /*pollFunc:*/ nativeModule().ffi_mindoodb_rn_rust_future_poll_void, 
             /*cancelFunc:*/ nativeModule().ffi_mindoodb_rn_rust_future_cancel_void, 
@@ -2975,6 +3116,36 @@ export class Mindoo extends UniffiAbstractObject {
         }
     }
     /**
+     * `options` is `{}` or has `category`, `only`, `ids` or `merge`.
+     */
+    async walk(db, design, options, asyncOpts_) {
+        const __stack = uniffiIsDebug ? new Error().stack : undefined;
+        try {
+            return await uniffiRustCallAsync(
+            /*rustCaller:*/ uniffiCaller, 
+            /*rustFutureFunc:*/ () => {
+                return nativeModule().uniffi_mindoodb_rn_fn_method_mindoo_walk(uniffiTypeMindooObjectFactory.clonePointer(this), FfiConverterString.lower(db, nativeModule().rustbuffer_alloc), FfiConverterString.lower(design, nativeModule().rustbuffer_alloc), FfiConverterString.lower(options, nativeModule().rustbuffer_alloc));
+            }, 
+            /*pollFunc:*/ nativeModule().ffi_mindoodb_rn_rust_future_poll_u64, 
+            /*cancelFunc:*/ nativeModule().ffi_mindoodb_rn_rust_future_cancel_u64, 
+            /*completeFunc:*/ nativeModule().ffi_mindoodb_rn_rust_future_complete_u64, 
+            /*freeFunc:*/ nativeModule().ffi_mindoodb_rn_rust_future_free_u64, 
+            // Async returns always go through the JS-side converter: the
+            // completed future's value is deserialized here by the
+            // per-callable return-type converter.
+            /*liftFunc:*/ FfiConverterTypeViewWalk.lift.bind(FfiConverterTypeViewWalk), 
+            /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString), 
+            /*asyncOpts:*/ asyncOpts_, 
+            /*errorHandler:*/ FfiConverterTypeMindooError.lift.bind(FfiConverterTypeMindooError));
+        }
+        catch (__error) {
+            if (uniffiIsDebug && __error instanceof Error) {
+                __error.stack = __stack;
+            }
+            throw __error;
+        }
+    }
+    /**
      * For a file that comes piece by piece.
      */
     async writeFile(db, id, name, mimeType, asyncOpts_) {
@@ -3165,6 +3336,9 @@ function uniffiEnsureInitialized() {
     if (nativeModule().uniffi_mindoodb_rn_checksum_method_mindoo_change_doc() !== 22088) {
         throw new UniffiInternalError.ApiChecksumMismatch("uniffi_mindoodb_rn_checksum_method_mindoo_change_doc");
     }
+    if (nativeModule().uniffi_mindoodb_rn_checksum_method_mindoo_change_password() !== 57921) {
+        throw new UniffiInternalError.ApiChecksumMismatch("uniffi_mindoodb_rn_checksum_method_mindoo_change_password");
+    }
     if (nativeModule().uniffi_mindoodb_rn_checksum_method_mindoo_changes() !== 54693) {
         throw new UniffiInternalError.ApiChecksumMismatch("uniffi_mindoodb_rn_checksum_method_mindoo_changes");
     }
@@ -3315,6 +3489,9 @@ function uniffiEnsureInitialized() {
     if (nativeModule().uniffi_mindoodb_rn_checksum_method_mindoo_waiting_devices() !== 19124) {
         throw new UniffiInternalError.ApiChecksumMismatch("uniffi_mindoodb_rn_checksum_method_mindoo_waiting_devices");
     }
+    if (nativeModule().uniffi_mindoodb_rn_checksum_method_mindoo_walk() !== 28800) {
+        throw new UniffiInternalError.ApiChecksumMismatch("uniffi_mindoodb_rn_checksum_method_mindoo_walk");
+    }
     if (nativeModule().uniffi_mindoodb_rn_checksum_method_mindoo_write_file() !== 46432) {
         throw new UniffiInternalError.ApiChecksumMismatch("uniffi_mindoodb_rn_checksum_method_mindoo_write_file");
     }
@@ -3323,6 +3500,9 @@ function uniffiEnsureInitialized() {
     }
     if (nativeModule().uniffi_mindoodb_rn_checksum_method_syncrun_result() !== 41254) {
         throw new UniffiInternalError.ApiChecksumMismatch("uniffi_mindoodb_rn_checksum_method_syncrun_result");
+    }
+    if (nativeModule().uniffi_mindoodb_rn_checksum_method_viewwalk_ask() !== 11469) {
+        throw new UniffiInternalError.ApiChecksumMismatch("uniffi_mindoodb_rn_checksum_method_viewwalk_ask");
     }
 }
 export default Object.freeze({
@@ -3341,5 +3521,6 @@ export default Object.freeze({
         FfiConverterTypeSyncProgress,
         FfiConverterTypeSyncResult,
         FfiConverterTypeSyncRun,
+        FfiConverterTypeViewWalk,
     }
 });

@@ -62,6 +62,8 @@ interface NativeModuleInterface {
     uniffi_mindoodb_rn_fn_free_mindoo(ptr: bigint, uniffi_out_err: UniffiRustCallStatus): void;
     uniffi_mindoodb_rn_fn_clone_syncrun(ptr: bigint, uniffi_out_err: UniffiRustCallStatus): bigint;
     uniffi_mindoodb_rn_fn_free_syncrun(ptr: bigint, uniffi_out_err: UniffiRustCallStatus): void;
+    uniffi_mindoodb_rn_fn_clone_viewwalk(ptr: bigint, uniffi_out_err: UniffiRustCallStatus): bigint;
+    uniffi_mindoodb_rn_fn_free_viewwalk(ptr: bigint, uniffi_out_err: UniffiRustCallStatus): void;
     uniffi_mindoodb_rn_fn_func_ask_to_join(dir: Uint8Array, link: Uint8Array, name: Uint8Array, password: Uint8Array, device: Uint8Array): bigint;
     uniffi_mindoodb_rn_fn_func_create_tenant(dir: Uint8Array, label: Uint8Array, name: Uint8Array, password: Uint8Array): bigint;
     uniffi_mindoodb_rn_fn_func_enter(dir: Uint8Array, password: Uint8Array): bigint;
@@ -83,6 +85,7 @@ interface NativeModuleInterface {
     uniffi_mindoodb_rn_fn_method_mindoo_append_file(uniffiSelf: bigint, db: Uint8Array, id: Uint8Array, file: Uint8Array): bigint;
     uniffi_mindoodb_rn_fn_method_mindoo_cancel_sync(uniffiSelf: bigint, uniffi_out_err: UniffiRustCallStatus): void;
     uniffi_mindoodb_rn_fn_method_mindoo_change_doc(uniffiSelf: bigint, db: Uint8Array, id: Uint8Array, update: Uint8Array): bigint;
+    uniffi_mindoodb_rn_fn_method_mindoo_change_password(uniffiSelf: bigint, old: Uint8Array, next: Uint8Array): bigint;
     uniffi_mindoodb_rn_fn_method_mindoo_changes(uniffiSelf: bigint, db: Uint8Array): bigint;
     uniffi_mindoodb_rn_fn_method_mindoo_changes_since(uniffiSelf: bigint, db: Uint8Array, after: Uint8Array, limit: number): bigint;
     uniffi_mindoodb_rn_fn_method_mindoo_commit_draft(uniffiSelf: bigint, draft: Uint8Array, db: Uint8Array, docs: Uint8Array): bigint;
@@ -133,9 +136,11 @@ interface NativeModuleInterface {
     uniffi_mindoodb_rn_fn_method_mindoo_view(uniffiSelf: bigint, db: Uint8Array, design: Uint8Array, page: Uint8Array): bigint;
     uniffi_mindoodb_rn_fn_method_mindoo_view_changes(uniffiSelf: bigint, db: Uint8Array, design: Uint8Array): bigint;
     uniffi_mindoodb_rn_fn_method_mindoo_waiting_devices(uniffiSelf: bigint): bigint;
+    uniffi_mindoodb_rn_fn_method_mindoo_walk(uniffiSelf: bigint, db: Uint8Array, design: Uint8Array, options: Uint8Array): bigint;
     uniffi_mindoodb_rn_fn_method_mindoo_write_file(uniffiSelf: bigint, db: Uint8Array, id: Uint8Array, name: Uint8Array, mimeType: Uint8Array): bigint;
     uniffi_mindoodb_rn_fn_method_syncrun_next(uniffiSelf: bigint): bigint;
     uniffi_mindoodb_rn_fn_method_syncrun_result(uniffiSelf: bigint): bigint;
+    uniffi_mindoodb_rn_fn_method_viewwalk_ask(uniffiSelf: bigint, request: Uint8Array): bigint;
     ffi_mindoodb_rn_uniffi_contract_version(): number;
     uniffi_mindoodb_rn_checksum_func_ask_to_join(): number;
     uniffi_mindoodb_rn_checksum_func_create_tenant(): number;
@@ -158,6 +163,7 @@ interface NativeModuleInterface {
     uniffi_mindoodb_rn_checksum_method_mindoo_append_file(): number;
     uniffi_mindoodb_rn_checksum_method_mindoo_cancel_sync(): number;
     uniffi_mindoodb_rn_checksum_method_mindoo_change_doc(): number;
+    uniffi_mindoodb_rn_checksum_method_mindoo_change_password(): number;
     uniffi_mindoodb_rn_checksum_method_mindoo_changes(): number;
     uniffi_mindoodb_rn_checksum_method_mindoo_changes_since(): number;
     uniffi_mindoodb_rn_checksum_method_mindoo_commit_draft(): number;
@@ -208,9 +214,11 @@ interface NativeModuleInterface {
     uniffi_mindoodb_rn_checksum_method_mindoo_view(): number;
     uniffi_mindoodb_rn_checksum_method_mindoo_view_changes(): number;
     uniffi_mindoodb_rn_checksum_method_mindoo_waiting_devices(): number;
+    uniffi_mindoodb_rn_checksum_method_mindoo_walk(): number;
     uniffi_mindoodb_rn_checksum_method_mindoo_write_file(): number;
     uniffi_mindoodb_rn_checksum_method_syncrun_next(): number;
     uniffi_mindoodb_rn_checksum_method_syncrun_result(): number;
+    uniffi_mindoodb_rn_checksum_method_viewwalk_ask(): number;
     rustbuffer_alloc(n: number): Uint8Array;
     rustbuffer_free(view: Uint8Array): void;
 }
