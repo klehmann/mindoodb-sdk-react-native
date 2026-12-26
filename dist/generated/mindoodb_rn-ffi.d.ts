@@ -72,6 +72,7 @@ interface NativeModuleInterface {
     uniffi_mindoodb_rn_fn_func_new_password(uniffi_out_err: UniffiRustCallStatus): Uint8Array;
     uniffi_mindoodb_rn_fn_func_open_tenant(dir: Uint8Array, password: Uint8Array): bigint;
     uniffi_mindoodb_rn_fn_func_request_to_join(dir: Uint8Array, name: Uint8Array, password: Uint8Array, device: Uint8Array): bigint;
+    uniffi_mindoodb_rn_fn_func_seconds_to_wait(dir: Uint8Array, uniffi_out_err: UniffiRustCallStatus): Uint8Array;
     uniffi_mindoodb_rn_fn_func_set_storage(dir: Uint8Array, storage: Uint8Array): bigint;
     uniffi_mindoodb_rn_fn_func_waiting_code(dir: Uint8Array): bigint;
     uniffi_mindoodb_rn_fn_func_waiting_request(dir: Uint8Array): bigint;
@@ -121,6 +122,7 @@ interface NativeModuleInterface {
     uniffi_mindoodb_rn_fn_method_mindoo_is_direct(uniffiSelf: bigint, uniffi_out_err: UniffiRustCallStatus): number;
     uniffi_mindoodb_rn_fn_method_mindoo_join_requests(uniffiSelf: bigint): bigint;
     uniffi_mindoodb_rn_fn_method_mindoo_label(uniffiSelf: bigint): bigint;
+    uniffi_mindoodb_rn_fn_method_mindoo_manage(uniffiSelf: bigint, request: Uint8Array): bigint;
     uniffi_mindoodb_rn_fn_method_mindoo_open_file(uniffiSelf: bigint, db: Uint8Array, id: Uint8Array, file: Uint8Array): bigint;
     uniffi_mindoodb_rn_fn_method_mindoo_own_devices(uniffiSelf: bigint): bigint;
     uniffi_mindoodb_rn_fn_method_mindoo_pause(uniffiSelf: bigint): bigint;
@@ -161,6 +163,7 @@ interface NativeModuleInterface {
     uniffi_mindoodb_rn_checksum_func_new_password(): number;
     uniffi_mindoodb_rn_checksum_func_open_tenant(): number;
     uniffi_mindoodb_rn_checksum_func_request_to_join(): number;
+    uniffi_mindoodb_rn_checksum_func_seconds_to_wait(): number;
     uniffi_mindoodb_rn_checksum_func_set_storage(): number;
     uniffi_mindoodb_rn_checksum_func_waiting_code(): number;
     uniffi_mindoodb_rn_checksum_func_waiting_request(): number;
@@ -210,6 +213,7 @@ interface NativeModuleInterface {
     uniffi_mindoodb_rn_checksum_method_mindoo_is_direct(): number;
     uniffi_mindoodb_rn_checksum_method_mindoo_join_requests(): number;
     uniffi_mindoodb_rn_checksum_method_mindoo_label(): number;
+    uniffi_mindoodb_rn_checksum_method_mindoo_manage(): number;
     uniffi_mindoodb_rn_checksum_method_mindoo_open_file(): number;
     uniffi_mindoodb_rn_checksum_method_mindoo_own_devices(): number;
     uniffi_mindoodb_rn_checksum_method_mindoo_pause(): number;

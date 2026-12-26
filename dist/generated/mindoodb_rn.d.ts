@@ -43,6 +43,10 @@ export declare function requestToJoin(dir: string, name: string, password: strin
     signal: AbortSignal;
 }): Promise<string>;
 /**
+ * So many seconds the server wants to be left alone, see `App::seconds_to_wait`.
+ */
+export declare function secondsToWait(dir: string): number | undefined;
+/**
  * Before there is a tenant in this directory.
  */
 export declare function setStorage(dir: string, storage: Storage, asyncOpts_?: {
@@ -680,6 +684,12 @@ export interface MindooLike {
     label(asyncOpts_?: {
         signal: AbortSignal;
     }): Promise<string>;
+    /**
+     * People, groups and rights: `{ "do": "members" }` and others, see `App::manage` in the core.
+     */
+    manage(request: string, asyncOpts_?: {
+        signal: AbortSignal;
+    }): Promise<string>;
     openFile(db: string, id: string, file: string, asyncOpts_?: {
         signal: AbortSignal;
     }): Promise<FileReaderLike>;
@@ -1038,6 +1048,12 @@ export declare class Mindoo extends UniffiAbstractObject implements MindooLike {
      * What people call the tenant.
      */
     label(asyncOpts_?: {
+        signal: AbortSignal;
+    }): Promise<string>;
+    /**
+     * People, groups and rights: `{ "do": "members" }` and others, see `App::manage` in the core.
+     */
+    manage(request: string, asyncOpts_?: {
         signal: AbortSignal;
     }): Promise<string>;
     openFile(db: string, id: string, file: string, asyncOpts_?: {

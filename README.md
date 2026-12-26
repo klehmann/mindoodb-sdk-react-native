@@ -4,7 +4,7 @@ MindooDB is a database that people share: documents and files that are on the de
 through a server that cannot read them. This package has all of it for React Native, with its own small library inside. No other
 program has to run on the device, and no account with anybody is needed.
 
-> **Not public yet.** This repository is private and version 0.0.3 is for trying it out. Names may still change.
+> **Not public yet.** This repository is private and version 0.0.4 is for trying it out. Names may still change.
 
 MindooDB has the [Apache License 2.0](LICENSE): apps with it can be sold, and need not be open. `THIRD-PARTY.txt` has the licences of what is
 built in, such as SQLCipher. Apps have to show these to people, usually on a page "Licences".
@@ -14,7 +14,7 @@ built in, such as SQLCipher. Apps have to show these to people, usually on a pag
 React Native with the new architecture (tested with 0.89), iOS 17, Android 8 (API level 26).
 
 ```sh
-npm install "git+https://github.com/klehmann/mindoodb-sdk-react-native.git#0.0.3" @ubjs/react-native@0.31.0-8
+npm install "git+https://github.com/klehmann/mindoodb-sdk-react-native.git#0.0.4" @ubjs/react-native@0.31.0-8
 cd ios && pod install
 ```
 

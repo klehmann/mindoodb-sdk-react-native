@@ -353,6 +353,11 @@ const DEFINITIONS = {
             ret: FfiType.Handle,
             hasRustCallStatus: false,
         },
+        "uniffi_mindoodb_rn_fn_func_seconds_to_wait": {
+            args: [FfiType.RustBuffer],
+            ret: FfiType.RustBuffer,
+            hasRustCallStatus: true,
+        },
         "uniffi_mindoodb_rn_fn_func_set_storage": {
             args: [FfiType.RustBuffer, FfiType.RustBuffer],
             ret: FfiType.Handle,
@@ -598,6 +603,11 @@ const DEFINITIONS = {
             ret: FfiType.Handle,
             hasRustCallStatus: false,
         },
+        "uniffi_mindoodb_rn_fn_method_mindoo_manage": {
+            args: [FfiType.Handle, FfiType.RustBuffer],
+            ret: FfiType.Handle,
+            hasRustCallStatus: false,
+        },
         "uniffi_mindoodb_rn_fn_method_mindoo_open_file": {
             args: [FfiType.Handle, FfiType.RustBuffer, FfiType.RustBuffer, FfiType.RustBuffer],
             ret: FfiType.Handle,
@@ -794,6 +804,11 @@ const DEFINITIONS = {
             hasRustCallStatus: false,
         },
         "uniffi_mindoodb_rn_checksum_func_request_to_join": {
+            args: [],
+            ret: FfiType.UInt16,
+            hasRustCallStatus: false,
+        },
+        "uniffi_mindoodb_rn_checksum_func_seconds_to_wait": {
             args: [],
             ret: FfiType.UInt16,
             hasRustCallStatus: false,
@@ -1039,6 +1054,11 @@ const DEFINITIONS = {
             hasRustCallStatus: false,
         },
         "uniffi_mindoodb_rn_checksum_method_mindoo_label": {
+            args: [],
+            ret: FfiType.UInt16,
+            hasRustCallStatus: false,
+        },
+        "uniffi_mindoodb_rn_checksum_method_mindoo_manage": {
             args: [],
             ret: FfiType.UInt16,
             hasRustCallStatus: false,

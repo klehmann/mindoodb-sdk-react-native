@@ -249,6 +249,22 @@ export async function requestToJoin(dir, name, password, device, asyncOpts_) {
     }
 }
 /**
+ * So many seconds the server wants to be left alone, see `App::seconds_to_wait`.
+ */
+export function secondsToWait(dir) {
+    const __rb = uniffiCaller.rustCall(
+    /*caller:*/ (callStatus) => {
+        return nativeModule().uniffi_mindoodb_rn_fn_func_seconds_to_wait(FfiConverterString.lower(dir, nativeModule().rustbuffer_alloc), callStatus);
+    }, 
+    /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString));
+    try {
+        return FfiConverterOptionalUInt32.lift(__rb);
+    }
+    finally {
+        nativeModule().rustbuffer_free(__rb);
+    }
+}
+/**
  * Before there is a tenant in this directory.
  */
 export async function setStorage(dir, storage, asyncOpts_) {
@@ -2733,6 +2749,46 @@ export class Mindoo extends UniffiAbstractObject {
             throw __error;
         }
     }
+    /**
+     * People, groups and rights: `{ "do": "members" }` and others, see `App::manage` in the core.
+     */
+    async manage(request, asyncOpts_) {
+        const __stack = uniffiIsDebug ? new Error().stack : undefined;
+        try {
+            return await uniffiRustCallAsync(
+            /*rustCaller:*/ uniffiCaller, 
+            /*rustFutureFunc:*/ () => {
+                return nativeModule().uniffi_mindoodb_rn_fn_method_mindoo_manage(uniffiTypeMindooObjectFactory.clonePointer(this), FfiConverterString.lower(request, nativeModule().rustbuffer_alloc));
+            }, 
+            /*pollFunc:*/ nativeModule().ffi_mindoodb_rn_rust_future_poll_rust_buffer, 
+            /*cancelFunc:*/ nativeModule().ffi_mindoodb_rn_rust_future_cancel_rust_buffer, 
+            /*completeFunc:*/ nativeModule().ffi_mindoodb_rn_rust_future_complete_rust_buffer, 
+            /*freeFunc:*/ nativeModule().ffi_mindoodb_rn_rust_future_free_rust_buffer, 
+            // Async returns always go through the JS-side converter: the
+            // completed future's value is deserialized here by the
+            // per-callable return-type converter.
+            // Borrowed view over foreign memory: the call site owns the free,
+            // as on the sync paths. Unconditional — a no-op where buffers are
+            // already JS-owned.
+            /*liftFunc:*/ (__rb) => {
+                try {
+                    return FfiConverterString.lift(__rb);
+                }
+                finally {
+                    nativeModule().rustbuffer_free(__rb);
+                }
+            }, 
+            /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString), 
+            /*asyncOpts:*/ asyncOpts_, 
+            /*errorHandler:*/ FfiConverterTypeMindooError.lift.bind(FfiConverterTypeMindooError));
+        }
+        catch (__error) {
+            if (uniffiIsDebug && __error instanceof Error) {
+                __error.stack = __stack;
+            }
+            throw __error;
+        }
+    }
     async openFile(db, id, file, asyncOpts_) {
         const __stack = uniffiIsDebug ? new Error().stack : undefined;
         try {
@@ -3643,6 +3699,8 @@ const FfiConverterSequenceTypeOwnDevice = new FfiConverterArray(FfiConverterType
 const FfiConverterOptionalTypeSyncProgress = new FfiConverterOptional(FfiConverterTypeSyncProgress);
 // FfiConverter for MindooLike | undefined
 const FfiConverterOptionalTypeMindoo = new FfiConverterOptional(FfiConverterTypeMindoo);
+// FfiConverter for number | undefined
+const FfiConverterOptionalUInt32 = new FfiConverterOptional(FfiConverterUInt32);
 /**
  * This should be called before anything else.
  *
@@ -3684,6 +3742,9 @@ function uniffiEnsureInitialized() {
     }
     if (nativeModule().uniffi_mindoodb_rn_checksum_func_request_to_join() !== 16507) {
         throw new UniffiInternalError.ApiChecksumMismatch("uniffi_mindoodb_rn_checksum_func_request_to_join");
+    }
+    if (nativeModule().uniffi_mindoodb_rn_checksum_func_seconds_to_wait() !== 34596) {
+        throw new UniffiInternalError.ApiChecksumMismatch("uniffi_mindoodb_rn_checksum_func_seconds_to_wait");
     }
     if (nativeModule().uniffi_mindoodb_rn_checksum_func_set_storage() !== 32359) {
         throw new UniffiInternalError.ApiChecksumMismatch("uniffi_mindoodb_rn_checksum_func_set_storage");
@@ -3831,6 +3892,9 @@ function uniffiEnsureInitialized() {
     }
     if (nativeModule().uniffi_mindoodb_rn_checksum_method_mindoo_label() !== 40724) {
         throw new UniffiInternalError.ApiChecksumMismatch("uniffi_mindoodb_rn_checksum_method_mindoo_label");
+    }
+    if (nativeModule().uniffi_mindoodb_rn_checksum_method_mindoo_manage() !== 42679) {
+        throw new UniffiInternalError.ApiChecksumMismatch("uniffi_mindoodb_rn_checksum_method_mindoo_manage");
     }
     if (nativeModule().uniffi_mindoodb_rn_checksum_method_mindoo_open_file() !== 39119) {
         throw new UniffiInternalError.ApiChecksumMismatch("uniffi_mindoodb_rn_checksum_method_mindoo_open_file");
