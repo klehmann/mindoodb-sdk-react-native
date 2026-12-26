@@ -1,0 +1,14 @@
+// Only takes the libraries along that build.sh made. The code that calls them is in
+// @ubjs/react-native, a dependency of the app.
+apply plugin: "com.android.library"
+
+android {
+  namespace "de.mindoo.mindoodb.rn"
+  compileSdkVersion rootProject.ext.get("compileSdkVersion")
+  defaultConfig { minSdkVersion 26 }
+}
+
+dependencies {
+  implementation project(":ubjs_react-native")
+  implementation "com.facebook.react:react-android"
+}

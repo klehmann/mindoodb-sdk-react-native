@@ -1,0 +1,6 @@
+node_modules/
+Pods/
+example/ios/build/
+example/android/.gradle/
+example/android/**/build/
+.DS_Store

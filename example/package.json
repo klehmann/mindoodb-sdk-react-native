@@ -1,0 +1,37 @@
+{
+  "name": "mindoo-notes",
+  "version": "0.0.1",
+  "private": true,
+  "scripts": {
+    "android": "react-native run-android",
+    "ios": "react-native run-ios",
+    "start": "react-native start",
+    "check": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@dr.pogodin/react-native-fs": "2.42.0",
+    "@ubjs/react-native": "0.31.0-8",
+    "mindoodb-react-native": "file:..",
+    "react": "19.3.0",
+    "react-native": "0.89.1",
+    "react-native-keychain": "11.0.0",
+    "react-native-safe-area-context": "5.11.1"
+  },
+  "devDependencies": {
+    "@babel/core": "^7.25.2",
+    "@babel/preset-env": "^7.25.3",
+    "@babel/runtime": "^7.25.0",
+    "@react-native-community/cli": "21.1.2",
+    "@react-native/babel-preset": "0.89.1",
+    "@react-native/community-cli-plugin": "0.89.1",
+    "@react-native/metro-config": "0.89.1",
+    "@react-native/typescript-config": "0.89.1",
+    "@types/react": "^19.2.0",
+    "typescript": "^6.0.3",
+    "@react-native-community/cli-platform-ios": "21.1.2",
+    "@react-native-community/cli-platform-android": "21.1.2"
+  },
+  "engines": {
+    "node": ">= 22.11.0"
+  }
+}
