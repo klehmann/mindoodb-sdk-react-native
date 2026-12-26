@@ -113,7 +113,7 @@ export function useTenant() {
           const entered = await Tenant.enter(directory, { password: await password() });
           if (entered) show(entered);
         }),
-      5000,
+      15_000,
     );
     return () => clearInterval(timer);
   }, [stage, run, show]);

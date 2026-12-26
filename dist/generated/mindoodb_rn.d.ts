@@ -13,9 +13,14 @@ export declare function createTenant(dir: string, label: string, name: string, p
     signal: AbortSignal;
 }): Promise<MindooLike>;
 /**
- * None as long as nobody let this device in.
+ * Ends all `Changes`. For the start of the JavaScript: when an app loads it again, this library
+ * stays, and with it threads and connections that nobody can stop any more.
  */
-export declare function enter(dir: string, password: string, asyncOpts_?: {
+export declare function endAllChanges(): void;
+/**
+ * None as long as nobody let this device in. After `requestToJoin` it needs the server.
+ */
+export declare function enter(dir: string, password: string, server: string | undefined, asyncOpts_?: {
     signal: AbortSignal;
 }): Promise<MindooLike | undefined>;
 /**
@@ -32,6 +37,12 @@ export declare function openTenant(dir: string, password: string, asyncOpts_?: {
     signal: AbortSignal;
 }): Promise<MindooLike>;
 /**
+ * The same without a link. Returns a text for another device that can let this one in.
+ */
+export declare function requestToJoin(dir: string, name: string, password: string, device: string, asyncOpts_?: {
+    signal: AbortSignal;
+}): Promise<string>;
+/**
  * Before there is a tenant in this directory.
  */
 export declare function setStorage(dir: string, storage: Storage, asyncOpts_?: {
@@ -41,6 +52,12 @@ export declare function setStorage(dir: string, storage: Storage, asyncOpts_?: {
  * The code of a request that is still waiting.
  */
 export declare function waitingCode(dir: string, asyncOpts_?: {
+    signal: AbortSignal;
+}): Promise<string | undefined>;
+/**
+ * That text, as long as it is waiting.
+ */
+export declare function waitingRequest(dir: string, asyncOpts_?: {
     signal: AbortSignal;
 }): Promise<string | undefined>;
 /**
@@ -86,6 +103,10 @@ export type JoinRequest = {
      */
     isProven: boolean;
     /**
+     * It names the person at this device, who can add it without an administrator: `addOwnDevice`.
+     */
+    isOwnName: boolean;
+    /**
      * Why it cannot be accepted. Empty if it can.
      */
     problems: Array<string>;
@@ -97,6 +118,24 @@ export declare const JoinRequest: Readonly<{
     create: (partial: Partial<JoinRequest> & Required<Omit<JoinRequest, never>>) => JoinRequest;
     new: (partial: Partial<JoinRequest> & Required<Omit<JoinRequest, never>>) => JoinRequest;
     defaults: () => Partial<JoinRequest>;
+}>;
+/**
+ * A database of which there is something on this device.
+ */
+export type LocalDatabase = {
+    name: string;
+    /**
+     * So many changes of documents and files are not on the server, also those in drafts.
+     */
+    unsent: number;
+};
+/**
+ * Generated factory for {@link LocalDatabase} record objects.
+ */
+export declare const LocalDatabase: Readonly<{
+    create: (partial: Partial<LocalDatabase> & Required<Omit<LocalDatabase, never>>) => LocalDatabase;
+    new: (partial: Partial<LocalDatabase> & Required<Omit<LocalDatabase, never>>) => LocalDatabase;
+    defaults: () => Partial<LocalDatabase>;
 }>;
 /**
  * A further device of the person at this one.
@@ -151,6 +190,10 @@ export declare const SyncProgress: Readonly<{
 export type SyncResult = {
     received: number;
     sent: number;
+    /**
+     * The server did not take them, because of the rights there. They stay on this device.
+     */
+    refused: number;
     /**
      * What came goes on being there, and the next sync goes on from here.
      */
@@ -444,6 +487,12 @@ export interface MindooLike {
         signal: AbortSignal;
     }): Promise<string>;
     /**
+     * Lets another device of the same person in. `request` is what `requestToJoin` returned there.
+     */
+    addOwnDevice(request: string, asyncOpts_?: {
+        signal: AbortSignal;
+    }): Promise<void>;
+    /**
      * Totals by groups.
      */
     aggregate(db: string, query: string, asyncOpts_?: {
@@ -455,6 +504,12 @@ export interface MindooLike {
     appendFile(db: string, id: string, file: string, asyncOpts_?: {
         signal: AbortSignal;
     }): Promise<FileWriterLike>;
+    /**
+     * Whether this device may add others of the same person.
+     */
+    canAddDevices(asyncOpts_?: {
+        signal: AbortSignal;
+    }): Promise<boolean>;
     /**
      * Ends the sync that is running after the batches that are on their way.
      */
@@ -504,6 +559,12 @@ export interface MindooLike {
         signal: AbortSignal;
     }): Promise<string>;
     /**
+     * The databases that this device has something of.
+     */
+    databases(asyncOpts_?: {
+        signal: AbortSignal;
+    }): Promise<Array<LocalDatabase>>;
+    /**
      * The other device learns of it after a sync on both.
      */
     decideDevice(id: string, approve: boolean, asyncOpts_?: {
@@ -512,7 +573,19 @@ export interface MindooLike {
     decideJoinRequest(id: string, accept: boolean, asyncOpts_?: {
         signal: AbortSignal;
     }): Promise<void>;
+    /**
+     * Only from this device. Fails if there are changes that are not on the server, unless `unsentToo`.
+     */
+    deleteDatabase(db: string, unsentToo: boolean, asyncOpts_?: {
+        signal: AbortSignal;
+    }): Promise<void>;
     deleteDoc(db: string, id: string, asyncOpts_?: {
+        signal: AbortSignal;
+    }): Promise<void>;
+    /**
+     * All of the tenant, only from this device. Nothing works with this object afterwards.
+     */
+    deleteTenant(anyway: boolean, asyncOpts_?: {
         signal: AbortSignal;
     }): Promise<void>;
     /**
@@ -584,9 +657,9 @@ export interface MindooLike {
         signal: AbortSignal;
     }): Promise<string>;
     /**
-     * A link with which people can ask to join.
+     * A link with which people can ask to join, or only that person.
      */
-    invite(label: string | undefined, days: number, asyncOpts_?: {
+    invite(label: string | undefined, days: number, person: string | undefined, asyncOpts_?: {
         signal: AbortSignal;
     }): Promise<string>;
     isAdmin(): boolean;
@@ -610,6 +683,12 @@ export interface MindooLike {
     openFile(db: string, id: string, file: string, asyncOpts_?: {
         signal: AbortSignal;
     }): Promise<FileReaderLike>;
+    /**
+     * Those that were added like that.
+     */
+    ownDevices(asyncOpts_?: {
+        signal: AbortSignal;
+    }): Promise<Array<OwnDevice>>;
     /**
      * When the app goes to the background.
      */
@@ -635,7 +714,16 @@ export interface MindooLike {
     queryChanges(db: string, query: string, asyncOpts_?: {
         signal: AbortSignal;
     }): Promise<ChangesLike>;
+    /**
+     * What another device returned from `requestToJoin`.
+     */
+    readRequest(text: string, asyncOpts_?: {
+        signal: AbortSignal;
+    }): Promise<JoinRequest>;
     removeFile(db: string, id: string, file: string, asyncOpts_?: {
+        signal: AbortSignal;
+    }): Promise<void>;
+    removeOwnDevice(id: string, asyncOpts_?: {
         signal: AbortSignal;
     }): Promise<void>;
     restoreDoc(db: string, id: string, change: string, asyncOpts_?: {
@@ -759,6 +847,12 @@ export declare class Mindoo extends UniffiAbstractObject implements MindooLike {
         signal: AbortSignal;
     }): Promise<string>;
     /**
+     * Lets another device of the same person in. `request` is what `requestToJoin` returned there.
+     */
+    addOwnDevice(request: string, asyncOpts_?: {
+        signal: AbortSignal;
+    }): Promise<void>;
+    /**
      * Totals by groups.
      */
     aggregate(db: string, query: string, asyncOpts_?: {
@@ -770,6 +864,12 @@ export declare class Mindoo extends UniffiAbstractObject implements MindooLike {
     appendFile(db: string, id: string, file: string, asyncOpts_?: {
         signal: AbortSignal;
     }): Promise<FileWriterLike>;
+    /**
+     * Whether this device may add others of the same person.
+     */
+    canAddDevices(asyncOpts_?: {
+        signal: AbortSignal;
+    }): Promise<boolean>;
     /**
      * Ends the sync that is running after the batches that are on their way.
      */
@@ -819,6 +919,12 @@ export declare class Mindoo extends UniffiAbstractObject implements MindooLike {
         signal: AbortSignal;
     }): Promise<string>;
     /**
+     * The databases that this device has something of.
+     */
+    databases(asyncOpts_?: {
+        signal: AbortSignal;
+    }): Promise<Array<LocalDatabase>>;
+    /**
      * The other device learns of it after a sync on both.
      */
     decideDevice(id: string, approve: boolean, asyncOpts_?: {
@@ -827,7 +933,19 @@ export declare class Mindoo extends UniffiAbstractObject implements MindooLike {
     decideJoinRequest(id: string, accept: boolean, asyncOpts_?: {
         signal: AbortSignal;
     }): Promise<void>;
+    /**
+     * Only from this device. Fails if there are changes that are not on the server, unless `unsentToo`.
+     */
+    deleteDatabase(db: string, unsentToo: boolean, asyncOpts_?: {
+        signal: AbortSignal;
+    }): Promise<void>;
     deleteDoc(db: string, id: string, asyncOpts_?: {
+        signal: AbortSignal;
+    }): Promise<void>;
+    /**
+     * All of the tenant, only from this device. Nothing works with this object afterwards.
+     */
+    deleteTenant(anyway: boolean, asyncOpts_?: {
         signal: AbortSignal;
     }): Promise<void>;
     /**
@@ -899,9 +1017,9 @@ export declare class Mindoo extends UniffiAbstractObject implements MindooLike {
         signal: AbortSignal;
     }): Promise<string>;
     /**
-     * A link with which people can ask to join.
+     * A link with which people can ask to join, or only that person.
      */
-    invite(label: string | undefined, days: number, asyncOpts_?: {
+    invite(label: string | undefined, days: number, person: string | undefined, asyncOpts_?: {
         signal: AbortSignal;
     }): Promise<string>;
     isAdmin(): boolean;
@@ -925,6 +1043,12 @@ export declare class Mindoo extends UniffiAbstractObject implements MindooLike {
     openFile(db: string, id: string, file: string, asyncOpts_?: {
         signal: AbortSignal;
     }): Promise<FileReaderLike>;
+    /**
+     * Those that were added like that.
+     */
+    ownDevices(asyncOpts_?: {
+        signal: AbortSignal;
+    }): Promise<Array<OwnDevice>>;
     /**
      * When the app goes to the background.
      */
@@ -950,7 +1074,16 @@ export declare class Mindoo extends UniffiAbstractObject implements MindooLike {
     queryChanges(db: string, query: string, asyncOpts_?: {
         signal: AbortSignal;
     }): Promise<ChangesLike>;
+    /**
+     * What another device returned from `requestToJoin`.
+     */
+    readRequest(text: string, asyncOpts_?: {
+        signal: AbortSignal;
+    }): Promise<JoinRequest>;
     removeFile(db: string, id: string, file: string, asyncOpts_?: {
+        signal: AbortSignal;
+    }): Promise<void>;
+    removeOwnDevice(id: string, asyncOpts_?: {
         signal: AbortSignal;
     }): Promise<void>;
     restoreDoc(db: string, id: string, change: string, asyncOpts_?: {
@@ -1084,6 +1217,13 @@ declare const _default: Readonly<{
             allocationSize(value: JoinRequest): number;
             lift(value: UniffiByteArray): JoinRequest;
             lower(value: JoinRequest, alloc: import("@ubjs/core").RustBufferAllocator): UniffiByteArray;
+        };
+        FfiConverterTypeLocalDatabase: {
+            readFromCursor(c: UniffiCursor): LocalDatabase;
+            writeIntoCursor(value: LocalDatabase, c: UniffiCursor): void;
+            allocationSize(value: LocalDatabase): number;
+            lift(value: UniffiByteArray): LocalDatabase;
+            lower(value: LocalDatabase, alloc: import("@ubjs/core").RustBufferAllocator): UniffiByteArray;
         };
         FfiConverterTypeMindoo: FfiConverterObject<MindooLike>;
         FfiConverterTypeMindooError: {

@@ -323,8 +323,13 @@ const DEFINITIONS = {
             ret: FfiType.Handle,
             hasRustCallStatus: false,
         },
+        "uniffi_mindoodb_rn_fn_func_end_all_changes": {
+            args: [],
+            ret: FfiType.Void,
+            hasRustCallStatus: true,
+        },
         "uniffi_mindoodb_rn_fn_func_enter": {
-            args: [FfiType.RustBuffer, FfiType.RustBuffer],
+            args: [FfiType.RustBuffer, FfiType.RustBuffer, FfiType.RustBuffer],
             ret: FfiType.Handle,
             hasRustCallStatus: false,
         },
@@ -343,12 +348,22 @@ const DEFINITIONS = {
             ret: FfiType.Handle,
             hasRustCallStatus: false,
         },
+        "uniffi_mindoodb_rn_fn_func_request_to_join": {
+            args: [FfiType.RustBuffer, FfiType.RustBuffer, FfiType.RustBuffer, FfiType.RustBuffer],
+            ret: FfiType.Handle,
+            hasRustCallStatus: false,
+        },
         "uniffi_mindoodb_rn_fn_func_set_storage": {
             args: [FfiType.RustBuffer, FfiType.RustBuffer],
             ret: FfiType.Handle,
             hasRustCallStatus: false,
         },
         "uniffi_mindoodb_rn_fn_func_waiting_code": {
+            args: [FfiType.RustBuffer],
+            ret: FfiType.Handle,
+            hasRustCallStatus: false,
+        },
+        "uniffi_mindoodb_rn_fn_func_waiting_request": {
             args: [FfiType.RustBuffer],
             ret: FfiType.Handle,
             hasRustCallStatus: false,
@@ -398,6 +413,11 @@ const DEFINITIONS = {
             ret: FfiType.Handle,
             hasRustCallStatus: false,
         },
+        "uniffi_mindoodb_rn_fn_method_mindoo_add_own_device": {
+            args: [FfiType.Handle, FfiType.RustBuffer],
+            ret: FfiType.Handle,
+            hasRustCallStatus: false,
+        },
         "uniffi_mindoodb_rn_fn_method_mindoo_aggregate": {
             args: [FfiType.Handle, FfiType.RustBuffer, FfiType.RustBuffer],
             ret: FfiType.Handle,
@@ -405,6 +425,11 @@ const DEFINITIONS = {
         },
         "uniffi_mindoodb_rn_fn_method_mindoo_append_file": {
             args: [FfiType.Handle, FfiType.RustBuffer, FfiType.RustBuffer, FfiType.RustBuffer],
+            ret: FfiType.Handle,
+            hasRustCallStatus: false,
+        },
+        "uniffi_mindoodb_rn_fn_method_mindoo_can_add_devices": {
+            args: [FfiType.Handle],
             ret: FfiType.Handle,
             hasRustCallStatus: false,
         },
@@ -448,6 +473,11 @@ const DEFINITIONS = {
             ret: FfiType.Handle,
             hasRustCallStatus: false,
         },
+        "uniffi_mindoodb_rn_fn_method_mindoo_databases": {
+            args: [FfiType.Handle],
+            ret: FfiType.Handle,
+            hasRustCallStatus: false,
+        },
         "uniffi_mindoodb_rn_fn_method_mindoo_decide_device": {
             args: [FfiType.Handle, FfiType.RustBuffer, FfiType.Int8],
             ret: FfiType.Handle,
@@ -458,8 +488,18 @@ const DEFINITIONS = {
             ret: FfiType.Handle,
             hasRustCallStatus: false,
         },
+        "uniffi_mindoodb_rn_fn_method_mindoo_delete_database": {
+            args: [FfiType.Handle, FfiType.RustBuffer, FfiType.Int8],
+            ret: FfiType.Handle,
+            hasRustCallStatus: false,
+        },
         "uniffi_mindoodb_rn_fn_method_mindoo_delete_doc": {
             args: [FfiType.Handle, FfiType.RustBuffer, FfiType.RustBuffer],
+            ret: FfiType.Handle,
+            hasRustCallStatus: false,
+        },
+        "uniffi_mindoodb_rn_fn_method_mindoo_delete_tenant": {
+            args: [FfiType.Handle, FfiType.Int8],
             ret: FfiType.Handle,
             hasRustCallStatus: false,
         },
@@ -529,7 +569,7 @@ const DEFINITIONS = {
             hasRustCallStatus: false,
         },
         "uniffi_mindoodb_rn_fn_method_mindoo_invite": {
-            args: [FfiType.Handle, FfiType.RustBuffer, FfiType.UInt32],
+            args: [FfiType.Handle, FfiType.RustBuffer, FfiType.UInt32, FfiType.RustBuffer],
             ret: FfiType.Handle,
             hasRustCallStatus: false,
         },
@@ -563,6 +603,11 @@ const DEFINITIONS = {
             ret: FfiType.Handle,
             hasRustCallStatus: false,
         },
+        "uniffi_mindoodb_rn_fn_method_mindoo_own_devices": {
+            args: [FfiType.Handle],
+            ret: FfiType.Handle,
+            hasRustCallStatus: false,
+        },
         "uniffi_mindoodb_rn_fn_method_mindoo_pause": {
             args: [FfiType.Handle],
             ret: FfiType.Handle,
@@ -583,8 +628,18 @@ const DEFINITIONS = {
             ret: FfiType.Handle,
             hasRustCallStatus: false,
         },
+        "uniffi_mindoodb_rn_fn_method_mindoo_read_request": {
+            args: [FfiType.Handle, FfiType.RustBuffer],
+            ret: FfiType.Handle,
+            hasRustCallStatus: false,
+        },
         "uniffi_mindoodb_rn_fn_method_mindoo_remove_file": {
             args: [FfiType.Handle, FfiType.RustBuffer, FfiType.RustBuffer, FfiType.RustBuffer],
+            ret: FfiType.Handle,
+            hasRustCallStatus: false,
+        },
+        "uniffi_mindoodb_rn_fn_method_mindoo_remove_own_device": {
+            args: [FfiType.Handle, FfiType.RustBuffer],
             ret: FfiType.Handle,
             hasRustCallStatus: false,
         },
@@ -713,6 +768,11 @@ const DEFINITIONS = {
             ret: FfiType.UInt16,
             hasRustCallStatus: false,
         },
+        "uniffi_mindoodb_rn_checksum_func_end_all_changes": {
+            args: [],
+            ret: FfiType.UInt16,
+            hasRustCallStatus: false,
+        },
         "uniffi_mindoodb_rn_checksum_func_enter": {
             args: [],
             ret: FfiType.UInt16,
@@ -733,12 +793,22 @@ const DEFINITIONS = {
             ret: FfiType.UInt16,
             hasRustCallStatus: false,
         },
+        "uniffi_mindoodb_rn_checksum_func_request_to_join": {
+            args: [],
+            ret: FfiType.UInt16,
+            hasRustCallStatus: false,
+        },
         "uniffi_mindoodb_rn_checksum_func_set_storage": {
             args: [],
             ret: FfiType.UInt16,
             hasRustCallStatus: false,
         },
         "uniffi_mindoodb_rn_checksum_func_waiting_code": {
+            args: [],
+            ret: FfiType.UInt16,
+            hasRustCallStatus: false,
+        },
+        "uniffi_mindoodb_rn_checksum_func_waiting_request": {
             args: [],
             ret: FfiType.UInt16,
             hasRustCallStatus: false,
@@ -788,12 +858,22 @@ const DEFINITIONS = {
             ret: FfiType.UInt16,
             hasRustCallStatus: false,
         },
+        "uniffi_mindoodb_rn_checksum_method_mindoo_add_own_device": {
+            args: [],
+            ret: FfiType.UInt16,
+            hasRustCallStatus: false,
+        },
         "uniffi_mindoodb_rn_checksum_method_mindoo_aggregate": {
             args: [],
             ret: FfiType.UInt16,
             hasRustCallStatus: false,
         },
         "uniffi_mindoodb_rn_checksum_method_mindoo_append_file": {
+            args: [],
+            ret: FfiType.UInt16,
+            hasRustCallStatus: false,
+        },
+        "uniffi_mindoodb_rn_checksum_method_mindoo_can_add_devices": {
             args: [],
             ret: FfiType.UInt16,
             hasRustCallStatus: false,
@@ -838,6 +918,11 @@ const DEFINITIONS = {
             ret: FfiType.UInt16,
             hasRustCallStatus: false,
         },
+        "uniffi_mindoodb_rn_checksum_method_mindoo_databases": {
+            args: [],
+            ret: FfiType.UInt16,
+            hasRustCallStatus: false,
+        },
         "uniffi_mindoodb_rn_checksum_method_mindoo_decide_device": {
             args: [],
             ret: FfiType.UInt16,
@@ -848,7 +933,17 @@ const DEFINITIONS = {
             ret: FfiType.UInt16,
             hasRustCallStatus: false,
         },
+        "uniffi_mindoodb_rn_checksum_method_mindoo_delete_database": {
+            args: [],
+            ret: FfiType.UInt16,
+            hasRustCallStatus: false,
+        },
         "uniffi_mindoodb_rn_checksum_method_mindoo_delete_doc": {
+            args: [],
+            ret: FfiType.UInt16,
+            hasRustCallStatus: false,
+        },
+        "uniffi_mindoodb_rn_checksum_method_mindoo_delete_tenant": {
             args: [],
             ret: FfiType.UInt16,
             hasRustCallStatus: false,
@@ -953,6 +1048,11 @@ const DEFINITIONS = {
             ret: FfiType.UInt16,
             hasRustCallStatus: false,
         },
+        "uniffi_mindoodb_rn_checksum_method_mindoo_own_devices": {
+            args: [],
+            ret: FfiType.UInt16,
+            hasRustCallStatus: false,
+        },
         "uniffi_mindoodb_rn_checksum_method_mindoo_pause": {
             args: [],
             ret: FfiType.UInt16,
@@ -973,7 +1073,17 @@ const DEFINITIONS = {
             ret: FfiType.UInt16,
             hasRustCallStatus: false,
         },
+        "uniffi_mindoodb_rn_checksum_method_mindoo_read_request": {
+            args: [],
+            ret: FfiType.UInt16,
+            hasRustCallStatus: false,
+        },
         "uniffi_mindoodb_rn_checksum_method_mindoo_remove_file": {
+            args: [],
+            ret: FfiType.UInt16,
+            hasRustCallStatus: false,
+        },
+        "uniffi_mindoodb_rn_checksum_method_mindoo_remove_own_device": {
             args: [],
             ret: FfiType.UInt16,
             hasRustCallStatus: false,

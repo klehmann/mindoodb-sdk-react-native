@@ -1,15 +1,16 @@
 {
   "name": "mindoodb-react-native",
-  "version": "0.0.2",
+  "version": "0.0.3",
   "private": true,
   "description": "MindooDB for React Native, an encrypted database that people share and that works offline.",
-  "license": "UNLICENSED",
+  "license": "Apache-2.0",
   "type": "module",
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
   "exports": {
     ".": "./dist/index.js",
     "./react": "./dist/react.js",
+    "./expo-plugin.cjs": "./expo-plugin.cjs",
     "./package.json": "./package.json"
   },
   "imports": {
@@ -29,7 +30,9 @@
     "react-native": "*"
   },
   "files": [
+    "THIRD-PARTY.txt",
     "dist",
+    "expo-plugin.cjs",
     "ios",
     "android/build.gradle",
     "android/src",

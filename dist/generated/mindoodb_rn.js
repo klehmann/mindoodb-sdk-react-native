@@ -86,15 +86,26 @@ export async function createTenant(dir, label, name, password, asyncOpts_) {
     }
 }
 /**
- * None as long as nobody let this device in.
+ * Ends all `Changes`. For the start of the JavaScript: when an app loads it again, this library
+ * stays, and with it threads and connections that nobody can stop any more.
  */
-export async function enter(dir, password, asyncOpts_) {
+export function endAllChanges() {
+    uniffiCaller.rustCall(
+    /*caller:*/ (callStatus) => {
+        nativeModule().uniffi_mindoodb_rn_fn_func_end_all_changes(callStatus);
+    }, 
+    /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString));
+}
+/**
+ * None as long as nobody let this device in. After `requestToJoin` it needs the server.
+ */
+export async function enter(dir, password, server, asyncOpts_) {
     const __stack = uniffiIsDebug ? new Error().stack : undefined;
     try {
         return await uniffiRustCallAsync(
         /*rustCaller:*/ uniffiCaller, 
         /*rustFutureFunc:*/ () => {
-            return nativeModule().uniffi_mindoodb_rn_fn_func_enter(FfiConverterString.lower(dir, nativeModule().rustbuffer_alloc), FfiConverterString.lower(password, nativeModule().rustbuffer_alloc));
+            return nativeModule().uniffi_mindoodb_rn_fn_func_enter(FfiConverterString.lower(dir, nativeModule().rustbuffer_alloc), FfiConverterString.lower(password, nativeModule().rustbuffer_alloc), FfiConverterOptionalString.lower(server, nativeModule().rustbuffer_alloc));
         }, 
         /*pollFunc:*/ nativeModule().ffi_mindoodb_rn_rust_future_poll_rust_buffer, 
         /*cancelFunc:*/ nativeModule().ffi_mindoodb_rn_rust_future_cancel_rust_buffer, 
@@ -198,6 +209,46 @@ export async function openTenant(dir, password, asyncOpts_) {
     }
 }
 /**
+ * The same without a link. Returns a text for another device that can let this one in.
+ */
+export async function requestToJoin(dir, name, password, device, asyncOpts_) {
+    const __stack = uniffiIsDebug ? new Error().stack : undefined;
+    try {
+        return await uniffiRustCallAsync(
+        /*rustCaller:*/ uniffiCaller, 
+        /*rustFutureFunc:*/ () => {
+            return nativeModule().uniffi_mindoodb_rn_fn_func_request_to_join(FfiConverterString.lower(dir, nativeModule().rustbuffer_alloc), FfiConverterString.lower(name, nativeModule().rustbuffer_alloc), FfiConverterString.lower(password, nativeModule().rustbuffer_alloc), FfiConverterString.lower(device, nativeModule().rustbuffer_alloc));
+        }, 
+        /*pollFunc:*/ nativeModule().ffi_mindoodb_rn_rust_future_poll_rust_buffer, 
+        /*cancelFunc:*/ nativeModule().ffi_mindoodb_rn_rust_future_cancel_rust_buffer, 
+        /*completeFunc:*/ nativeModule().ffi_mindoodb_rn_rust_future_complete_rust_buffer, 
+        /*freeFunc:*/ nativeModule().ffi_mindoodb_rn_rust_future_free_rust_buffer, 
+        // Async returns always go through the JS-side converter: the
+        // completed future's value is deserialized here by the
+        // per-callable return-type converter.
+        // Borrowed view over foreign memory: the call site owns the free,
+        // as on the sync paths. Unconditional — a no-op where buffers are
+        // already JS-owned.
+        /*liftFunc:*/ (__rb) => {
+            try {
+                return FfiConverterString.lift(__rb);
+            }
+            finally {
+                nativeModule().rustbuffer_free(__rb);
+            }
+        }, 
+        /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString), 
+        /*asyncOpts:*/ asyncOpts_, 
+        /*errorHandler:*/ FfiConverterTypeMindooError.lift.bind(FfiConverterTypeMindooError));
+    }
+    catch (__error) {
+        if (uniffiIsDebug && __error instanceof Error) {
+            __error.stack = __stack;
+        }
+        throw __error;
+    }
+}
+/**
  * Before there is a tenant in this directory.
  */
 export async function setStorage(dir, storage, asyncOpts_) {
@@ -234,6 +285,46 @@ export async function waitingCode(dir, asyncOpts_) {
         /*rustCaller:*/ uniffiCaller, 
         /*rustFutureFunc:*/ () => {
             return nativeModule().uniffi_mindoodb_rn_fn_func_waiting_code(FfiConverterString.lower(dir, nativeModule().rustbuffer_alloc));
+        }, 
+        /*pollFunc:*/ nativeModule().ffi_mindoodb_rn_rust_future_poll_rust_buffer, 
+        /*cancelFunc:*/ nativeModule().ffi_mindoodb_rn_rust_future_cancel_rust_buffer, 
+        /*completeFunc:*/ nativeModule().ffi_mindoodb_rn_rust_future_complete_rust_buffer, 
+        /*freeFunc:*/ nativeModule().ffi_mindoodb_rn_rust_future_free_rust_buffer, 
+        // Async returns always go through the JS-side converter: the
+        // completed future's value is deserialized here by the
+        // per-callable return-type converter.
+        // Borrowed view over foreign memory: the call site owns the free,
+        // as on the sync paths. Unconditional — a no-op where buffers are
+        // already JS-owned.
+        /*liftFunc:*/ (__rb) => {
+            try {
+                return FfiConverterOptionalString.lift(__rb);
+            }
+            finally {
+                nativeModule().rustbuffer_free(__rb);
+            }
+        }, 
+        /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString), 
+        /*asyncOpts:*/ asyncOpts_, 
+        /*errorHandler:*/ FfiConverterTypeMindooError.lift.bind(FfiConverterTypeMindooError));
+    }
+    catch (__error) {
+        if (uniffiIsDebug && __error instanceof Error) {
+            __error.stack = __stack;
+        }
+        throw __error;
+    }
+}
+/**
+ * That text, as long as it is waiting.
+ */
+export async function waitingRequest(dir, asyncOpts_) {
+    const __stack = uniffiIsDebug ? new Error().stack : undefined;
+    try {
+        return await uniffiRustCallAsync(
+        /*rustCaller:*/ uniffiCaller, 
+        /*rustFutureFunc:*/ () => {
+            return nativeModule().uniffi_mindoodb_rn_fn_func_waiting_request(FfiConverterString.lower(dir, nativeModule().rustbuffer_alloc));
         }, 
         /*pollFunc:*/ nativeModule().ffi_mindoodb_rn_rust_future_poll_rust_buffer, 
         /*cancelFunc:*/ nativeModule().ffi_mindoodb_rn_rust_future_cancel_rust_buffer, 
@@ -369,6 +460,7 @@ const FfiConverterTypeJoinRequest = (() => {
                 device: FfiConverterString.readFromCursor(c),
                 code: FfiConverterString.readFromCursor(c),
                 isProven: FfiConverterBool.readFromCursor(c),
+                isOwnName: FfiConverterBool.readFromCursor(c),
                 problems: FfiConverterSequenceString.readFromCursor(c)
             };
         }
@@ -378,6 +470,7 @@ const FfiConverterTypeJoinRequest = (() => {
             FfiConverterString.writeIntoCursor(value.device, c);
             FfiConverterString.writeIntoCursor(value.code, c);
             FfiConverterBool.writeIntoCursor(value.isProven, c);
+            FfiConverterBool.writeIntoCursor(value.isOwnName, c);
             FfiConverterSequenceString.writeIntoCursor(value.problems, c);
         }
         allocationSize(value) {
@@ -386,7 +479,42 @@ const FfiConverterTypeJoinRequest = (() => {
                 FfiConverterString.allocationSize(value.device) +
                 FfiConverterString.allocationSize(value.code) +
                 FfiConverterBool.allocationSize(value.isProven) +
+                FfiConverterBool.allocationSize(value.isOwnName) +
                 FfiConverterSequenceString.allocationSize(value.problems);
+        }
+    }
+    ;
+    return new FFIConverter();
+})();
+/**
+ * Generated factory for {@link LocalDatabase} record objects.
+ */
+export const LocalDatabase = (() => {
+    const defaults = () => ({});
+    const create = (() => {
+        return uniffiCreateRecord(defaults);
+    })();
+    return Object.freeze({
+        create,
+        new: create,
+        defaults: () => Object.freeze(defaults()),
+    });
+})();
+const FfiConverterTypeLocalDatabase = (() => {
+    class FFIConverter extends AbstractFfiConverterByteArray {
+        readFromCursor(c) {
+            return {
+                name: FfiConverterString.readFromCursor(c),
+                unsent: FfiConverterUInt32.readFromCursor(c)
+            };
+        }
+        writeIntoCursor(value, c) {
+            FfiConverterString.writeIntoCursor(value.name, c);
+            FfiConverterUInt32.writeIntoCursor(value.unsent, c);
+        }
+        allocationSize(value) {
+            return FfiConverterString.allocationSize(value.name) +
+                FfiConverterUInt32.allocationSize(value.unsent);
         }
     }
     ;
@@ -495,17 +623,20 @@ const FfiConverterTypeSyncResult = (() => {
             return {
                 received: FfiConverterUInt32.readFromCursor(c),
                 sent: FfiConverterUInt32.readFromCursor(c),
+                refused: FfiConverterUInt32.readFromCursor(c),
                 cancelled: FfiConverterBool.readFromCursor(c)
             };
         }
         writeIntoCursor(value, c) {
             FfiConverterUInt32.writeIntoCursor(value.received, c);
             FfiConverterUInt32.writeIntoCursor(value.sent, c);
+            FfiConverterUInt32.writeIntoCursor(value.refused, c);
             FfiConverterBool.writeIntoCursor(value.cancelled, c);
         }
         allocationSize(value) {
             return FfiConverterUInt32.allocationSize(value.received) +
                 FfiConverterUInt32.allocationSize(value.sent) +
+                FfiConverterUInt32.allocationSize(value.refused) +
                 FfiConverterBool.allocationSize(value.cancelled);
         }
     }
@@ -1427,6 +1558,33 @@ export class Mindoo extends UniffiAbstractObject {
         }
     }
     /**
+     * Lets another device of the same person in. `request` is what `requestToJoin` returned there.
+     */
+    async addOwnDevice(request, asyncOpts_) {
+        const __stack = uniffiIsDebug ? new Error().stack : undefined;
+        try {
+            return await uniffiRustCallAsync(
+            /*rustCaller:*/ uniffiCaller, 
+            /*rustFutureFunc:*/ () => {
+                return nativeModule().uniffi_mindoodb_rn_fn_method_mindoo_add_own_device(uniffiTypeMindooObjectFactory.clonePointer(this), FfiConverterString.lower(request, nativeModule().rustbuffer_alloc));
+            }, 
+            /*pollFunc:*/ nativeModule().ffi_mindoodb_rn_rust_future_poll_void, 
+            /*cancelFunc:*/ nativeModule().ffi_mindoodb_rn_rust_future_cancel_void, 
+            /*completeFunc:*/ nativeModule().ffi_mindoodb_rn_rust_future_complete_void, 
+            /*freeFunc:*/ nativeModule().ffi_mindoodb_rn_rust_future_free_void, 
+            /*liftFunc:*/ (_v) => { }, 
+            /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString), 
+            /*asyncOpts:*/ asyncOpts_, 
+            /*errorHandler:*/ FfiConverterTypeMindooError.lift.bind(FfiConverterTypeMindooError));
+        }
+        catch (__error) {
+            if (uniffiIsDebug && __error instanceof Error) {
+                __error.stack = __stack;
+            }
+            throw __error;
+        }
+    }
+    /**
      * Totals by groups.
      */
     async aggregate(db, query, asyncOpts_) {
@@ -1485,6 +1643,36 @@ export class Mindoo extends UniffiAbstractObject {
             // completed future's value is deserialized here by the
             // per-callable return-type converter.
             /*liftFunc:*/ FfiConverterTypeFileWriter.lift.bind(FfiConverterTypeFileWriter), 
+            /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString), 
+            /*asyncOpts:*/ asyncOpts_, 
+            /*errorHandler:*/ FfiConverterTypeMindooError.lift.bind(FfiConverterTypeMindooError));
+        }
+        catch (__error) {
+            if (uniffiIsDebug && __error instanceof Error) {
+                __error.stack = __stack;
+            }
+            throw __error;
+        }
+    }
+    /**
+     * Whether this device may add others of the same person.
+     */
+    async canAddDevices(asyncOpts_) {
+        const __stack = uniffiIsDebug ? new Error().stack : undefined;
+        try {
+            return await uniffiRustCallAsync(
+            /*rustCaller:*/ uniffiCaller, 
+            /*rustFutureFunc:*/ () => {
+                return nativeModule().uniffi_mindoodb_rn_fn_method_mindoo_can_add_devices(uniffiTypeMindooObjectFactory.clonePointer(this));
+            }, 
+            /*pollFunc:*/ nativeModule().ffi_mindoodb_rn_rust_future_poll_i8, 
+            /*cancelFunc:*/ nativeModule().ffi_mindoodb_rn_rust_future_cancel_i8, 
+            /*completeFunc:*/ nativeModule().ffi_mindoodb_rn_rust_future_complete_i8, 
+            /*freeFunc:*/ nativeModule().ffi_mindoodb_rn_rust_future_free_i8, 
+            // Async returns always go through the JS-side converter: the
+            // completed future's value is deserialized here by the
+            // per-callable return-type converter.
+            /*liftFunc:*/ FfiConverterBool.lift.bind(FfiConverterBool), 
             /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString), 
             /*asyncOpts:*/ asyncOpts_, 
             /*errorHandler:*/ FfiConverterTypeMindooError.lift.bind(FfiConverterTypeMindooError));
@@ -1753,6 +1941,46 @@ export class Mindoo extends UniffiAbstractObject {
         }
     }
     /**
+     * The databases that this device has something of.
+     */
+    async databases(asyncOpts_) {
+        const __stack = uniffiIsDebug ? new Error().stack : undefined;
+        try {
+            return await uniffiRustCallAsync(
+            /*rustCaller:*/ uniffiCaller, 
+            /*rustFutureFunc:*/ () => {
+                return nativeModule().uniffi_mindoodb_rn_fn_method_mindoo_databases(uniffiTypeMindooObjectFactory.clonePointer(this));
+            }, 
+            /*pollFunc:*/ nativeModule().ffi_mindoodb_rn_rust_future_poll_rust_buffer, 
+            /*cancelFunc:*/ nativeModule().ffi_mindoodb_rn_rust_future_cancel_rust_buffer, 
+            /*completeFunc:*/ nativeModule().ffi_mindoodb_rn_rust_future_complete_rust_buffer, 
+            /*freeFunc:*/ nativeModule().ffi_mindoodb_rn_rust_future_free_rust_buffer, 
+            // Async returns always go through the JS-side converter: the
+            // completed future's value is deserialized here by the
+            // per-callable return-type converter.
+            // Borrowed view over foreign memory: the call site owns the free,
+            // as on the sync paths. Unconditional — a no-op where buffers are
+            // already JS-owned.
+            /*liftFunc:*/ (__rb) => {
+                try {
+                    return FfiConverterSequenceTypeLocalDatabase.lift(__rb);
+                }
+                finally {
+                    nativeModule().rustbuffer_free(__rb);
+                }
+            }, 
+            /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString), 
+            /*asyncOpts:*/ asyncOpts_, 
+            /*errorHandler:*/ FfiConverterTypeMindooError.lift.bind(FfiConverterTypeMindooError));
+        }
+        catch (__error) {
+            if (uniffiIsDebug && __error instanceof Error) {
+                __error.stack = __stack;
+            }
+            throw __error;
+        }
+    }
+    /**
      * The other device learns of it after a sync on both.
      */
     async decideDevice(id, approve, asyncOpts_) {
@@ -1803,6 +2031,33 @@ export class Mindoo extends UniffiAbstractObject {
             throw __error;
         }
     }
+    /**
+     * Only from this device. Fails if there are changes that are not on the server, unless `unsentToo`.
+     */
+    async deleteDatabase(db, unsentToo, asyncOpts_) {
+        const __stack = uniffiIsDebug ? new Error().stack : undefined;
+        try {
+            return await uniffiRustCallAsync(
+            /*rustCaller:*/ uniffiCaller, 
+            /*rustFutureFunc:*/ () => {
+                return nativeModule().uniffi_mindoodb_rn_fn_method_mindoo_delete_database(uniffiTypeMindooObjectFactory.clonePointer(this), FfiConverterString.lower(db, nativeModule().rustbuffer_alloc), FfiConverterBool.lower(unsentToo, nativeModule().rustbuffer_alloc));
+            }, 
+            /*pollFunc:*/ nativeModule().ffi_mindoodb_rn_rust_future_poll_void, 
+            /*cancelFunc:*/ nativeModule().ffi_mindoodb_rn_rust_future_cancel_void, 
+            /*completeFunc:*/ nativeModule().ffi_mindoodb_rn_rust_future_complete_void, 
+            /*freeFunc:*/ nativeModule().ffi_mindoodb_rn_rust_future_free_void, 
+            /*liftFunc:*/ (_v) => { }, 
+            /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString), 
+            /*asyncOpts:*/ asyncOpts_, 
+            /*errorHandler:*/ FfiConverterTypeMindooError.lift.bind(FfiConverterTypeMindooError));
+        }
+        catch (__error) {
+            if (uniffiIsDebug && __error instanceof Error) {
+                __error.stack = __stack;
+            }
+            throw __error;
+        }
+    }
     async deleteDoc(db, id, asyncOpts_) {
         const __stack = uniffiIsDebug ? new Error().stack : undefined;
         try {
@@ -1810,6 +2065,33 @@ export class Mindoo extends UniffiAbstractObject {
             /*rustCaller:*/ uniffiCaller, 
             /*rustFutureFunc:*/ () => {
                 return nativeModule().uniffi_mindoodb_rn_fn_method_mindoo_delete_doc(uniffiTypeMindooObjectFactory.clonePointer(this), FfiConverterString.lower(db, nativeModule().rustbuffer_alloc), FfiConverterString.lower(id, nativeModule().rustbuffer_alloc));
+            }, 
+            /*pollFunc:*/ nativeModule().ffi_mindoodb_rn_rust_future_poll_void, 
+            /*cancelFunc:*/ nativeModule().ffi_mindoodb_rn_rust_future_cancel_void, 
+            /*completeFunc:*/ nativeModule().ffi_mindoodb_rn_rust_future_complete_void, 
+            /*freeFunc:*/ nativeModule().ffi_mindoodb_rn_rust_future_free_void, 
+            /*liftFunc:*/ (_v) => { }, 
+            /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString), 
+            /*asyncOpts:*/ asyncOpts_, 
+            /*errorHandler:*/ FfiConverterTypeMindooError.lift.bind(FfiConverterTypeMindooError));
+        }
+        catch (__error) {
+            if (uniffiIsDebug && __error instanceof Error) {
+                __error.stack = __stack;
+            }
+            throw __error;
+        }
+    }
+    /**
+     * All of the tenant, only from this device. Nothing works with this object afterwards.
+     */
+    async deleteTenant(anyway, asyncOpts_) {
+        const __stack = uniffiIsDebug ? new Error().stack : undefined;
+        try {
+            return await uniffiRustCallAsync(
+            /*rustCaller:*/ uniffiCaller, 
+            /*rustFutureFunc:*/ () => {
+                return nativeModule().uniffi_mindoodb_rn_fn_method_mindoo_delete_tenant(uniffiTypeMindooObjectFactory.clonePointer(this), FfiConverterBool.lower(anyway, nativeModule().rustbuffer_alloc));
             }, 
             /*pollFunc:*/ nativeModule().ffi_mindoodb_rn_rust_future_poll_void, 
             /*cancelFunc:*/ nativeModule().ffi_mindoodb_rn_rust_future_cancel_void, 
@@ -2290,15 +2572,15 @@ export class Mindoo extends UniffiAbstractObject {
         }
     }
     /**
-     * A link with which people can ask to join.
+     * A link with which people can ask to join, or only that person.
      */
-    async invite(label, days, asyncOpts_) {
+    async invite(label, days, person, asyncOpts_) {
         const __stack = uniffiIsDebug ? new Error().stack : undefined;
         try {
             return await uniffiRustCallAsync(
             /*rustCaller:*/ uniffiCaller, 
             /*rustFutureFunc:*/ () => {
-                return nativeModule().uniffi_mindoodb_rn_fn_method_mindoo_invite(uniffiTypeMindooObjectFactory.clonePointer(this), FfiConverterOptionalString.lower(label, nativeModule().rustbuffer_alloc), FfiConverterUInt32.lower(days, nativeModule().rustbuffer_alloc));
+                return nativeModule().uniffi_mindoodb_rn_fn_method_mindoo_invite(uniffiTypeMindooObjectFactory.clonePointer(this), FfiConverterOptionalString.lower(label, nativeModule().rustbuffer_alloc), FfiConverterUInt32.lower(days, nativeModule().rustbuffer_alloc), FfiConverterOptionalString.lower(person, nativeModule().rustbuffer_alloc));
             }, 
             /*pollFunc:*/ nativeModule().ffi_mindoodb_rn_rust_future_poll_rust_buffer, 
             /*cancelFunc:*/ nativeModule().ffi_mindoodb_rn_rust_future_cancel_rust_buffer, 
@@ -2479,6 +2761,46 @@ export class Mindoo extends UniffiAbstractObject {
         }
     }
     /**
+     * Those that were added like that.
+     */
+    async ownDevices(asyncOpts_) {
+        const __stack = uniffiIsDebug ? new Error().stack : undefined;
+        try {
+            return await uniffiRustCallAsync(
+            /*rustCaller:*/ uniffiCaller, 
+            /*rustFutureFunc:*/ () => {
+                return nativeModule().uniffi_mindoodb_rn_fn_method_mindoo_own_devices(uniffiTypeMindooObjectFactory.clonePointer(this));
+            }, 
+            /*pollFunc:*/ nativeModule().ffi_mindoodb_rn_rust_future_poll_rust_buffer, 
+            /*cancelFunc:*/ nativeModule().ffi_mindoodb_rn_rust_future_cancel_rust_buffer, 
+            /*completeFunc:*/ nativeModule().ffi_mindoodb_rn_rust_future_complete_rust_buffer, 
+            /*freeFunc:*/ nativeModule().ffi_mindoodb_rn_rust_future_free_rust_buffer, 
+            // Async returns always go through the JS-side converter: the
+            // completed future's value is deserialized here by the
+            // per-callable return-type converter.
+            // Borrowed view over foreign memory: the call site owns the free,
+            // as on the sync paths. Unconditional — a no-op where buffers are
+            // already JS-owned.
+            /*liftFunc:*/ (__rb) => {
+                try {
+                    return FfiConverterSequenceTypeOwnDevice.lift(__rb);
+                }
+                finally {
+                    nativeModule().rustbuffer_free(__rb);
+                }
+            }, 
+            /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString), 
+            /*asyncOpts:*/ asyncOpts_, 
+            /*errorHandler:*/ FfiConverterTypeMindooError.lift.bind(FfiConverterTypeMindooError));
+        }
+        catch (__error) {
+            if (uniffiIsDebug && __error instanceof Error) {
+                __error.stack = __stack;
+            }
+            throw __error;
+        }
+    }
+    /**
      * When the app goes to the background.
      */
     async pause(asyncOpts_) {
@@ -2603,6 +2925,46 @@ export class Mindoo extends UniffiAbstractObject {
             throw __error;
         }
     }
+    /**
+     * What another device returned from `requestToJoin`.
+     */
+    async readRequest(text, asyncOpts_) {
+        const __stack = uniffiIsDebug ? new Error().stack : undefined;
+        try {
+            return await uniffiRustCallAsync(
+            /*rustCaller:*/ uniffiCaller, 
+            /*rustFutureFunc:*/ () => {
+                return nativeModule().uniffi_mindoodb_rn_fn_method_mindoo_read_request(uniffiTypeMindooObjectFactory.clonePointer(this), FfiConverterString.lower(text, nativeModule().rustbuffer_alloc));
+            }, 
+            /*pollFunc:*/ nativeModule().ffi_mindoodb_rn_rust_future_poll_rust_buffer, 
+            /*cancelFunc:*/ nativeModule().ffi_mindoodb_rn_rust_future_cancel_rust_buffer, 
+            /*completeFunc:*/ nativeModule().ffi_mindoodb_rn_rust_future_complete_rust_buffer, 
+            /*freeFunc:*/ nativeModule().ffi_mindoodb_rn_rust_future_free_rust_buffer, 
+            // Async returns always go through the JS-side converter: the
+            // completed future's value is deserialized here by the
+            // per-callable return-type converter.
+            // Borrowed view over foreign memory: the call site owns the free,
+            // as on the sync paths. Unconditional — a no-op where buffers are
+            // already JS-owned.
+            /*liftFunc:*/ (__rb) => {
+                try {
+                    return FfiConverterTypeJoinRequest.lift(__rb);
+                }
+                finally {
+                    nativeModule().rustbuffer_free(__rb);
+                }
+            }, 
+            /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString), 
+            /*asyncOpts:*/ asyncOpts_, 
+            /*errorHandler:*/ FfiConverterTypeMindooError.lift.bind(FfiConverterTypeMindooError));
+        }
+        catch (__error) {
+            if (uniffiIsDebug && __error instanceof Error) {
+                __error.stack = __stack;
+            }
+            throw __error;
+        }
+    }
     async removeFile(db, id, file, asyncOpts_) {
         const __stack = uniffiIsDebug ? new Error().stack : undefined;
         try {
@@ -2610,6 +2972,30 @@ export class Mindoo extends UniffiAbstractObject {
             /*rustCaller:*/ uniffiCaller, 
             /*rustFutureFunc:*/ () => {
                 return nativeModule().uniffi_mindoodb_rn_fn_method_mindoo_remove_file(uniffiTypeMindooObjectFactory.clonePointer(this), FfiConverterString.lower(db, nativeModule().rustbuffer_alloc), FfiConverterString.lower(id, nativeModule().rustbuffer_alloc), FfiConverterString.lower(file, nativeModule().rustbuffer_alloc));
+            }, 
+            /*pollFunc:*/ nativeModule().ffi_mindoodb_rn_rust_future_poll_void, 
+            /*cancelFunc:*/ nativeModule().ffi_mindoodb_rn_rust_future_cancel_void, 
+            /*completeFunc:*/ nativeModule().ffi_mindoodb_rn_rust_future_complete_void, 
+            /*freeFunc:*/ nativeModule().ffi_mindoodb_rn_rust_future_free_void, 
+            /*liftFunc:*/ (_v) => { }, 
+            /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString), 
+            /*asyncOpts:*/ asyncOpts_, 
+            /*errorHandler:*/ FfiConverterTypeMindooError.lift.bind(FfiConverterTypeMindooError));
+        }
+        catch (__error) {
+            if (uniffiIsDebug && __error instanceof Error) {
+                __error.stack = __stack;
+            }
+            throw __error;
+        }
+    }
+    async removeOwnDevice(id, asyncOpts_) {
+        const __stack = uniffiIsDebug ? new Error().stack : undefined;
+        try {
+            return await uniffiRustCallAsync(
+            /*rustCaller:*/ uniffiCaller, 
+            /*rustFutureFunc:*/ () => {
+                return nativeModule().uniffi_mindoodb_rn_fn_method_mindoo_remove_own_device(uniffiTypeMindooObjectFactory.clonePointer(this), FfiConverterString.lower(id, nativeModule().rustbuffer_alloc));
             }, 
             /*pollFunc:*/ nativeModule().ffi_mindoodb_rn_rust_future_poll_void, 
             /*cancelFunc:*/ nativeModule().ffi_mindoodb_rn_rust_future_cancel_void, 
@@ -3245,14 +3631,16 @@ const FfiConverterSequenceString = new FfiConverterArray(FfiConverterString);
 const FfiConverterOptionalString = new FfiConverterOptional(FfiConverterString);
 // FfiConverter for Array<string> | undefined
 const FfiConverterOptionalSequenceString = new FfiConverterOptional(FfiConverterSequenceString);
+// FfiConverter for Array<LocalDatabase>
+const FfiConverterSequenceTypeLocalDatabase = new FfiConverterArray(FfiConverterTypeLocalDatabase);
 // FfiConverter for Array<Device>
 const FfiConverterSequenceTypeDevice = new FfiConverterArray(FfiConverterTypeDevice);
 // FfiConverter for Array<JoinRequest>
 const FfiConverterSequenceTypeJoinRequest = new FfiConverterArray(FfiConverterTypeJoinRequest);
-// FfiConverter for SyncProgress | undefined
-const FfiConverterOptionalTypeSyncProgress = new FfiConverterOptional(FfiConverterTypeSyncProgress);
 // FfiConverter for Array<OwnDevice>
 const FfiConverterSequenceTypeOwnDevice = new FfiConverterArray(FfiConverterTypeOwnDevice);
+// FfiConverter for SyncProgress | undefined
+const FfiConverterOptionalTypeSyncProgress = new FfiConverterOptional(FfiConverterTypeSyncProgress);
 // FfiConverter for MindooLike | undefined
 const FfiConverterOptionalTypeMindoo = new FfiConverterOptional(FfiConverterTypeMindoo);
 /**
@@ -3279,7 +3667,10 @@ function uniffiEnsureInitialized() {
     if (nativeModule().uniffi_mindoodb_rn_checksum_func_create_tenant() !== 38622) {
         throw new UniffiInternalError.ApiChecksumMismatch("uniffi_mindoodb_rn_checksum_func_create_tenant");
     }
-    if (nativeModule().uniffi_mindoodb_rn_checksum_func_enter() !== 54507) {
+    if (nativeModule().uniffi_mindoodb_rn_checksum_func_end_all_changes() !== 16780) {
+        throw new UniffiInternalError.ApiChecksumMismatch("uniffi_mindoodb_rn_checksum_func_end_all_changes");
+    }
+    if (nativeModule().uniffi_mindoodb_rn_checksum_func_enter() !== 32816) {
         throw new UniffiInternalError.ApiChecksumMismatch("uniffi_mindoodb_rn_checksum_func_enter");
     }
     if (nativeModule().uniffi_mindoodb_rn_checksum_func_has_tenant() !== 63569) {
@@ -3291,11 +3682,17 @@ function uniffiEnsureInitialized() {
     if (nativeModule().uniffi_mindoodb_rn_checksum_func_open_tenant() !== 55664) {
         throw new UniffiInternalError.ApiChecksumMismatch("uniffi_mindoodb_rn_checksum_func_open_tenant");
     }
+    if (nativeModule().uniffi_mindoodb_rn_checksum_func_request_to_join() !== 16507) {
+        throw new UniffiInternalError.ApiChecksumMismatch("uniffi_mindoodb_rn_checksum_func_request_to_join");
+    }
     if (nativeModule().uniffi_mindoodb_rn_checksum_func_set_storage() !== 32359) {
         throw new UniffiInternalError.ApiChecksumMismatch("uniffi_mindoodb_rn_checksum_func_set_storage");
     }
     if (nativeModule().uniffi_mindoodb_rn_checksum_func_waiting_code() !== 25216) {
         throw new UniffiInternalError.ApiChecksumMismatch("uniffi_mindoodb_rn_checksum_func_waiting_code");
+    }
+    if (nativeModule().uniffi_mindoodb_rn_checksum_func_waiting_request() !== 62736) {
+        throw new UniffiInternalError.ApiChecksumMismatch("uniffi_mindoodb_rn_checksum_func_waiting_request");
     }
     if (nativeModule().uniffi_mindoodb_rn_checksum_method_changes_next() !== 25090) {
         throw new UniffiInternalError.ApiChecksumMismatch("uniffi_mindoodb_rn_checksum_method_changes_next");
@@ -3324,11 +3721,17 @@ function uniffiEnsureInitialized() {
     if (nativeModule().uniffi_mindoodb_rn_checksum_method_mindoo_add_file_from() !== 6215) {
         throw new UniffiInternalError.ApiChecksumMismatch("uniffi_mindoodb_rn_checksum_method_mindoo_add_file_from");
     }
+    if (nativeModule().uniffi_mindoodb_rn_checksum_method_mindoo_add_own_device() !== 36967) {
+        throw new UniffiInternalError.ApiChecksumMismatch("uniffi_mindoodb_rn_checksum_method_mindoo_add_own_device");
+    }
     if (nativeModule().uniffi_mindoodb_rn_checksum_method_mindoo_aggregate() !== 59199) {
         throw new UniffiInternalError.ApiChecksumMismatch("uniffi_mindoodb_rn_checksum_method_mindoo_aggregate");
     }
     if (nativeModule().uniffi_mindoodb_rn_checksum_method_mindoo_append_file() !== 51957) {
         throw new UniffiInternalError.ApiChecksumMismatch("uniffi_mindoodb_rn_checksum_method_mindoo_append_file");
+    }
+    if (nativeModule().uniffi_mindoodb_rn_checksum_method_mindoo_can_add_devices() !== 37904) {
+        throw new UniffiInternalError.ApiChecksumMismatch("uniffi_mindoodb_rn_checksum_method_mindoo_can_add_devices");
     }
     if (nativeModule().uniffi_mindoodb_rn_checksum_method_mindoo_cancel_sync() !== 60600) {
         throw new UniffiInternalError.ApiChecksumMismatch("uniffi_mindoodb_rn_checksum_method_mindoo_cancel_sync");
@@ -3354,14 +3757,23 @@ function uniffiEnsureInitialized() {
     if (nativeModule().uniffi_mindoodb_rn_checksum_method_mindoo_create_draft() !== 14843) {
         throw new UniffiInternalError.ApiChecksumMismatch("uniffi_mindoodb_rn_checksum_method_mindoo_create_draft");
     }
+    if (nativeModule().uniffi_mindoodb_rn_checksum_method_mindoo_databases() !== 48519) {
+        throw new UniffiInternalError.ApiChecksumMismatch("uniffi_mindoodb_rn_checksum_method_mindoo_databases");
+    }
     if (nativeModule().uniffi_mindoodb_rn_checksum_method_mindoo_decide_device() !== 53444) {
         throw new UniffiInternalError.ApiChecksumMismatch("uniffi_mindoodb_rn_checksum_method_mindoo_decide_device");
     }
     if (nativeModule().uniffi_mindoodb_rn_checksum_method_mindoo_decide_join_request() !== 16245) {
         throw new UniffiInternalError.ApiChecksumMismatch("uniffi_mindoodb_rn_checksum_method_mindoo_decide_join_request");
     }
+    if (nativeModule().uniffi_mindoodb_rn_checksum_method_mindoo_delete_database() !== 62782) {
+        throw new UniffiInternalError.ApiChecksumMismatch("uniffi_mindoodb_rn_checksum_method_mindoo_delete_database");
+    }
     if (nativeModule().uniffi_mindoodb_rn_checksum_method_mindoo_delete_doc() !== 30121) {
         throw new UniffiInternalError.ApiChecksumMismatch("uniffi_mindoodb_rn_checksum_method_mindoo_delete_doc");
+    }
+    if (nativeModule().uniffi_mindoodb_rn_checksum_method_mindoo_delete_tenant() !== 16068) {
+        throw new UniffiInternalError.ApiChecksumMismatch("uniffi_mindoodb_rn_checksum_method_mindoo_delete_tenant");
     }
     if (nativeModule().uniffi_mindoodb_rn_checksum_method_mindoo_device_code() !== 34737) {
         throw new UniffiInternalError.ApiChecksumMismatch("uniffi_mindoodb_rn_checksum_method_mindoo_device_code");
@@ -3402,7 +3814,7 @@ function uniffiEnsureInitialized() {
     if (nativeModule().uniffi_mindoodb_rn_checksum_method_mindoo_history() !== 5461) {
         throw new UniffiInternalError.ApiChecksumMismatch("uniffi_mindoodb_rn_checksum_method_mindoo_history");
     }
-    if (nativeModule().uniffi_mindoodb_rn_checksum_method_mindoo_invite() !== 53199) {
+    if (nativeModule().uniffi_mindoodb_rn_checksum_method_mindoo_invite() !== 57354) {
         throw new UniffiInternalError.ApiChecksumMismatch("uniffi_mindoodb_rn_checksum_method_mindoo_invite");
     }
     if (nativeModule().uniffi_mindoodb_rn_checksum_method_mindoo_is_admin() !== 13143) {
@@ -3423,6 +3835,9 @@ function uniffiEnsureInitialized() {
     if (nativeModule().uniffi_mindoodb_rn_checksum_method_mindoo_open_file() !== 39119) {
         throw new UniffiInternalError.ApiChecksumMismatch("uniffi_mindoodb_rn_checksum_method_mindoo_open_file");
     }
+    if (nativeModule().uniffi_mindoodb_rn_checksum_method_mindoo_own_devices() !== 27791) {
+        throw new UniffiInternalError.ApiChecksumMismatch("uniffi_mindoodb_rn_checksum_method_mindoo_own_devices");
+    }
     if (nativeModule().uniffi_mindoodb_rn_checksum_method_mindoo_pause() !== 53931) {
         throw new UniffiInternalError.ApiChecksumMismatch("uniffi_mindoodb_rn_checksum_method_mindoo_pause");
     }
@@ -3435,8 +3850,14 @@ function uniffiEnsureInitialized() {
     if (nativeModule().uniffi_mindoodb_rn_checksum_method_mindoo_query_changes() !== 10167) {
         throw new UniffiInternalError.ApiChecksumMismatch("uniffi_mindoodb_rn_checksum_method_mindoo_query_changes");
     }
+    if (nativeModule().uniffi_mindoodb_rn_checksum_method_mindoo_read_request() !== 56010) {
+        throw new UniffiInternalError.ApiChecksumMismatch("uniffi_mindoodb_rn_checksum_method_mindoo_read_request");
+    }
     if (nativeModule().uniffi_mindoodb_rn_checksum_method_mindoo_remove_file() !== 11301) {
         throw new UniffiInternalError.ApiChecksumMismatch("uniffi_mindoodb_rn_checksum_method_mindoo_remove_file");
+    }
+    if (nativeModule().uniffi_mindoodb_rn_checksum_method_mindoo_remove_own_device() !== 40973) {
+        throw new UniffiInternalError.ApiChecksumMismatch("uniffi_mindoodb_rn_checksum_method_mindoo_remove_own_device");
     }
     if (nativeModule().uniffi_mindoodb_rn_checksum_method_mindoo_restore_doc() !== 3650) {
         throw new UniffiInternalError.ApiChecksumMismatch("uniffi_mindoodb_rn_checksum_method_mindoo_restore_doc");
@@ -3513,6 +3934,7 @@ export default Object.freeze({
         FfiConverterTypeFileReader,
         FfiConverterTypeFileWriter,
         FfiConverterTypeJoinRequest,
+        FfiConverterTypeLocalDatabase,
         FfiConverterTypeMindoo,
         FfiConverterTypeMindooError,
         FfiConverterTypeOwnDevice,
