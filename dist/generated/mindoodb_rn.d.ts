@@ -13,6 +13,12 @@ export declare function createTenant(dir: string, label: string, name: string, p
     signal: AbortSignal;
 }): Promise<MindooLike>;
 /**
+ * Deletes what a tenant left in this directory, without its password. Nobody may have it open.
+ */
+export declare function deleteAt(dir: string, asyncOpts_?: {
+    signal: AbortSignal;
+}): Promise<void>;
+/**
  * Ends all `Changes`. For the start of the JavaScript: when an app loads it again, this library
  * stays, and with it threads and connections that nobody can stop any more.
  */
@@ -618,6 +624,13 @@ export interface MindooLike {
         signal: AbortSignal;
     }): Promise<string | undefined>;
     /**
+     * Who may read a document, copies, conflicts and words in files: `{ "do": "readers", "id" }` and
+     * others, see `App::documents` in the core.
+     */
+    documents(db: string, request: string, asyncOpts_?: {
+        signal: AbortSignal;
+    }): Promise<string>;
+    /**
      * What a draft changed, by database.
      */
     draftChanges(draft: string, db: string | undefined, asyncOpts_?: {
@@ -642,6 +655,12 @@ export interface MindooLike {
     editDoc(db: string, id: string, steps: string, since: string | undefined, asyncOpts_?: {
         signal: AbortSignal;
     }): Promise<void>;
+    /**
+     * Documents with their history and files. Not encrypted.
+     */
+    exportDocs(db: string, docs: Array<string>, asyncOpts_?: {
+        signal: AbortSignal;
+    }): Promise<ArrayBuffer>;
     file(db: string, id: string, file: string, asyncOpts_?: {
         signal: AbortSignal;
     }): Promise<ArrayBuffer>;
@@ -660,6 +679,12 @@ export interface MindooLike {
     history(db: string, id: string, from: number, limit: number, asyncOpts_?: {
         signal: AbortSignal;
     }): Promise<string>;
+    /**
+     * Returns the ids of the documents.
+     */
+    importDocs(db: string, archive: ArrayBuffer, asyncOpts_?: {
+        signal: AbortSignal;
+    }): Promise<Array<string>>;
     /**
      * A link with which people can ask to join, or only that person.
      */
@@ -984,6 +1009,13 @@ export declare class Mindoo extends UniffiAbstractObject implements MindooLike {
         signal: AbortSignal;
     }): Promise<string | undefined>;
     /**
+     * Who may read a document, copies, conflicts and words in files: `{ "do": "readers", "id" }` and
+     * others, see `App::documents` in the core.
+     */
+    documents(db: string, request: string, asyncOpts_?: {
+        signal: AbortSignal;
+    }): Promise<string>;
+    /**
      * What a draft changed, by database.
      */
     draftChanges(draft: string, db: string | undefined, asyncOpts_?: {
@@ -1008,6 +1040,12 @@ export declare class Mindoo extends UniffiAbstractObject implements MindooLike {
     editDoc(db: string, id: string, steps: string, since: string | undefined, asyncOpts_?: {
         signal: AbortSignal;
     }): Promise<void>;
+    /**
+     * Documents with their history and files. Not encrypted.
+     */
+    exportDocs(db: string, docs: Array<string>, asyncOpts_?: {
+        signal: AbortSignal;
+    }): Promise<ArrayBuffer>;
     file(db: string, id: string, file: string, asyncOpts_?: {
         signal: AbortSignal;
     }): Promise<ArrayBuffer>;
@@ -1026,6 +1064,12 @@ export declare class Mindoo extends UniffiAbstractObject implements MindooLike {
     history(db: string, id: string, from: number, limit: number, asyncOpts_?: {
         signal: AbortSignal;
     }): Promise<string>;
+    /**
+     * Returns the ids of the documents.
+     */
+    importDocs(db: string, archive: ArrayBuffer, asyncOpts_?: {
+        signal: AbortSignal;
+    }): Promise<Array<string>>;
     /**
      * A link with which people can ask to join, or only that person.
      */

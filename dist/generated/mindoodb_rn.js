@@ -86,6 +86,33 @@ export async function createTenant(dir, label, name, password, asyncOpts_) {
     }
 }
 /**
+ * Deletes what a tenant left in this directory, without its password. Nobody may have it open.
+ */
+export async function deleteAt(dir, asyncOpts_) {
+    const __stack = uniffiIsDebug ? new Error().stack : undefined;
+    try {
+        return await uniffiRustCallAsync(
+        /*rustCaller:*/ uniffiCaller, 
+        /*rustFutureFunc:*/ () => {
+            return nativeModule().uniffi_mindoodb_rn_fn_func_delete_at(FfiConverterString.lower(dir, nativeModule().rustbuffer_alloc));
+        }, 
+        /*pollFunc:*/ nativeModule().ffi_mindoodb_rn_rust_future_poll_void, 
+        /*cancelFunc:*/ nativeModule().ffi_mindoodb_rn_rust_future_cancel_void, 
+        /*completeFunc:*/ nativeModule().ffi_mindoodb_rn_rust_future_complete_void, 
+        /*freeFunc:*/ nativeModule().ffi_mindoodb_rn_rust_future_free_void, 
+        /*liftFunc:*/ (_v) => { }, 
+        /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString), 
+        /*asyncOpts:*/ asyncOpts_, 
+        /*errorHandler:*/ FfiConverterTypeMindooError.lift.bind(FfiConverterTypeMindooError));
+    }
+    catch (__error) {
+        if (uniffiIsDebug && __error instanceof Error) {
+            __error.stack = __stack;
+        }
+        throw __error;
+    }
+}
+/**
  * Ends all `Changes`. For the start of the JavaScript: when an app loads it again, this library
  * stays, and with it threads and connections that nobody can stop any more.
  */
@@ -2286,6 +2313,47 @@ export class Mindoo extends UniffiAbstractObject {
         }
     }
     /**
+     * Who may read a document, copies, conflicts and words in files: `{ "do": "readers", "id" }` and
+     * others, see `App::documents` in the core.
+     */
+    async documents(db, request, asyncOpts_) {
+        const __stack = uniffiIsDebug ? new Error().stack : undefined;
+        try {
+            return await uniffiRustCallAsync(
+            /*rustCaller:*/ uniffiCaller, 
+            /*rustFutureFunc:*/ () => {
+                return nativeModule().uniffi_mindoodb_rn_fn_method_mindoo_documents(uniffiTypeMindooObjectFactory.clonePointer(this), FfiConverterString.lower(db, nativeModule().rustbuffer_alloc), FfiConverterString.lower(request, nativeModule().rustbuffer_alloc));
+            }, 
+            /*pollFunc:*/ nativeModule().ffi_mindoodb_rn_rust_future_poll_rust_buffer, 
+            /*cancelFunc:*/ nativeModule().ffi_mindoodb_rn_rust_future_cancel_rust_buffer, 
+            /*completeFunc:*/ nativeModule().ffi_mindoodb_rn_rust_future_complete_rust_buffer, 
+            /*freeFunc:*/ nativeModule().ffi_mindoodb_rn_rust_future_free_rust_buffer, 
+            // Async returns always go through the JS-side converter: the
+            // completed future's value is deserialized here by the
+            // per-callable return-type converter.
+            // Borrowed view over foreign memory: the call site owns the free,
+            // as on the sync paths. Unconditional — a no-op where buffers are
+            // already JS-owned.
+            /*liftFunc:*/ (__rb) => {
+                try {
+                    return FfiConverterString.lift(__rb);
+                }
+                finally {
+                    nativeModule().rustbuffer_free(__rb);
+                }
+            }, 
+            /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString), 
+            /*asyncOpts:*/ asyncOpts_, 
+            /*errorHandler:*/ FfiConverterTypeMindooError.lift.bind(FfiConverterTypeMindooError));
+        }
+        catch (__error) {
+            if (uniffiIsDebug && __error instanceof Error) {
+                __error.stack = __stack;
+            }
+            throw __error;
+        }
+    }
+    /**
      * What a draft changed, by database.
      */
     async draftChanges(draft, db, asyncOpts_) {
@@ -2422,6 +2490,46 @@ export class Mindoo extends UniffiAbstractObject {
             /*completeFunc:*/ nativeModule().ffi_mindoodb_rn_rust_future_complete_void, 
             /*freeFunc:*/ nativeModule().ffi_mindoodb_rn_rust_future_free_void, 
             /*liftFunc:*/ (_v) => { }, 
+            /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString), 
+            /*asyncOpts:*/ asyncOpts_, 
+            /*errorHandler:*/ FfiConverterTypeMindooError.lift.bind(FfiConverterTypeMindooError));
+        }
+        catch (__error) {
+            if (uniffiIsDebug && __error instanceof Error) {
+                __error.stack = __stack;
+            }
+            throw __error;
+        }
+    }
+    /**
+     * Documents with their history and files. Not encrypted.
+     */
+    async exportDocs(db, docs, asyncOpts_) {
+        const __stack = uniffiIsDebug ? new Error().stack : undefined;
+        try {
+            return await uniffiRustCallAsync(
+            /*rustCaller:*/ uniffiCaller, 
+            /*rustFutureFunc:*/ () => {
+                return nativeModule().uniffi_mindoodb_rn_fn_method_mindoo_export_docs(uniffiTypeMindooObjectFactory.clonePointer(this), FfiConverterString.lower(db, nativeModule().rustbuffer_alloc), FfiConverterSequenceString.lower(docs, nativeModule().rustbuffer_alloc));
+            }, 
+            /*pollFunc:*/ nativeModule().ffi_mindoodb_rn_rust_future_poll_rust_buffer, 
+            /*cancelFunc:*/ nativeModule().ffi_mindoodb_rn_rust_future_cancel_rust_buffer, 
+            /*completeFunc:*/ nativeModule().ffi_mindoodb_rn_rust_future_complete_rust_buffer, 
+            /*freeFunc:*/ nativeModule().ffi_mindoodb_rn_rust_future_free_rust_buffer, 
+            // Async returns always go through the JS-side converter: the
+            // completed future's value is deserialized here by the
+            // per-callable return-type converter.
+            // Borrowed view over foreign memory: the call site owns the free,
+            // as on the sync paths. Unconditional — a no-op where buffers are
+            // already JS-owned.
+            /*liftFunc:*/ (__rb) => {
+                try {
+                    return FfiConverterArrayBuffer.lift(__rb);
+                }
+                finally {
+                    nativeModule().rustbuffer_free(__rb);
+                }
+            }, 
             /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString), 
             /*asyncOpts:*/ asyncOpts_, 
             /*errorHandler:*/ FfiConverterTypeMindooError.lift.bind(FfiConverterTypeMindooError));
@@ -2571,6 +2679,46 @@ export class Mindoo extends UniffiAbstractObject {
             /*liftFunc:*/ (__rb) => {
                 try {
                     return FfiConverterString.lift(__rb);
+                }
+                finally {
+                    nativeModule().rustbuffer_free(__rb);
+                }
+            }, 
+            /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString), 
+            /*asyncOpts:*/ asyncOpts_, 
+            /*errorHandler:*/ FfiConverterTypeMindooError.lift.bind(FfiConverterTypeMindooError));
+        }
+        catch (__error) {
+            if (uniffiIsDebug && __error instanceof Error) {
+                __error.stack = __stack;
+            }
+            throw __error;
+        }
+    }
+    /**
+     * Returns the ids of the documents.
+     */
+    async importDocs(db, archive, asyncOpts_) {
+        const __stack = uniffiIsDebug ? new Error().stack : undefined;
+        try {
+            return await uniffiRustCallAsync(
+            /*rustCaller:*/ uniffiCaller, 
+            /*rustFutureFunc:*/ () => {
+                return nativeModule().uniffi_mindoodb_rn_fn_method_mindoo_import_docs(uniffiTypeMindooObjectFactory.clonePointer(this), FfiConverterString.lower(db, nativeModule().rustbuffer_alloc), FfiConverterArrayBuffer.lower(archive, nativeModule().rustbuffer_alloc));
+            }, 
+            /*pollFunc:*/ nativeModule().ffi_mindoodb_rn_rust_future_poll_rust_buffer, 
+            /*cancelFunc:*/ nativeModule().ffi_mindoodb_rn_rust_future_cancel_rust_buffer, 
+            /*completeFunc:*/ nativeModule().ffi_mindoodb_rn_rust_future_complete_rust_buffer, 
+            /*freeFunc:*/ nativeModule().ffi_mindoodb_rn_rust_future_free_rust_buffer, 
+            // Async returns always go through the JS-side converter: the
+            // completed future's value is deserialized here by the
+            // per-callable return-type converter.
+            // Borrowed view over foreign memory: the call site owns the free,
+            // as on the sync paths. Unconditional — a no-op where buffers are
+            // already JS-owned.
+            /*liftFunc:*/ (__rb) => {
+                try {
+                    return FfiConverterSequenceString.lift(__rb);
                 }
                 finally {
                     nativeModule().rustbuffer_free(__rb);
@@ -3725,6 +3873,9 @@ function uniffiEnsureInitialized() {
     if (nativeModule().uniffi_mindoodb_rn_checksum_func_create_tenant() !== 38622) {
         throw new UniffiInternalError.ApiChecksumMismatch("uniffi_mindoodb_rn_checksum_func_create_tenant");
     }
+    if (nativeModule().uniffi_mindoodb_rn_checksum_func_delete_at() !== 7867) {
+        throw new UniffiInternalError.ApiChecksumMismatch("uniffi_mindoodb_rn_checksum_func_delete_at");
+    }
     if (nativeModule().uniffi_mindoodb_rn_checksum_func_end_all_changes() !== 16780) {
         throw new UniffiInternalError.ApiChecksumMismatch("uniffi_mindoodb_rn_checksum_func_end_all_changes");
     }
@@ -3851,6 +4002,9 @@ function uniffiEnsureInitialized() {
     if (nativeModule().uniffi_mindoodb_rn_checksum_method_mindoo_doc_after() !== 57789) {
         throw new UniffiInternalError.ApiChecksumMismatch("uniffi_mindoodb_rn_checksum_method_mindoo_doc_after");
     }
+    if (nativeModule().uniffi_mindoodb_rn_checksum_method_mindoo_documents() !== 53486) {
+        throw new UniffiInternalError.ApiChecksumMismatch("uniffi_mindoodb_rn_checksum_method_mindoo_documents");
+    }
     if (nativeModule().uniffi_mindoodb_rn_checksum_method_mindoo_draft_changes() !== 31978) {
         throw new UniffiInternalError.ApiChecksumMismatch("uniffi_mindoodb_rn_checksum_method_mindoo_draft_changes");
     }
@@ -3863,6 +4017,9 @@ function uniffiEnsureInitialized() {
     if (nativeModule().uniffi_mindoodb_rn_checksum_method_mindoo_edit_doc() !== 14999) {
         throw new UniffiInternalError.ApiChecksumMismatch("uniffi_mindoodb_rn_checksum_method_mindoo_edit_doc");
     }
+    if (nativeModule().uniffi_mindoodb_rn_checksum_method_mindoo_export_docs() !== 12729) {
+        throw new UniffiInternalError.ApiChecksumMismatch("uniffi_mindoodb_rn_checksum_method_mindoo_export_docs");
+    }
     if (nativeModule().uniffi_mindoodb_rn_checksum_method_mindoo_file() !== 30386) {
         throw new UniffiInternalError.ApiChecksumMismatch("uniffi_mindoodb_rn_checksum_method_mindoo_file");
     }
@@ -3874,6 +4031,9 @@ function uniffiEnsureInitialized() {
     }
     if (nativeModule().uniffi_mindoodb_rn_checksum_method_mindoo_history() !== 5461) {
         throw new UniffiInternalError.ApiChecksumMismatch("uniffi_mindoodb_rn_checksum_method_mindoo_history");
+    }
+    if (nativeModule().uniffi_mindoodb_rn_checksum_method_mindoo_import_docs() !== 32330) {
+        throw new UniffiInternalError.ApiChecksumMismatch("uniffi_mindoodb_rn_checksum_method_mindoo_import_docs");
     }
     if (nativeModule().uniffi_mindoodb_rn_checksum_method_mindoo_invite() !== 57354) {
         throw new UniffiInternalError.ApiChecksumMismatch("uniffi_mindoodb_rn_checksum_method_mindoo_invite");
