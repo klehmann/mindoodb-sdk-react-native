@@ -43,6 +43,12 @@ export declare function openTenant(dir: string, password: string, asyncOpts_?: {
     signal: AbortSignal;
 }): Promise<MindooLike>;
 /**
+ * Makes this device one of somebody who has lost theirs. `help` is `[{ "text", "password" }]`, see `App::recover`.
+ */
+export declare function recover(dir: string, password: string, device: string, help: string, server: string | undefined, asyncOpts_?: {
+    signal: AbortSignal;
+}): Promise<MindooLike | undefined>;
+/**
  * The same without a link. Returns a text for another device that can let this one in.
  */
 export declare function requestToJoin(dir: string, name: string, password: string, device: string, asyncOpts_?: {

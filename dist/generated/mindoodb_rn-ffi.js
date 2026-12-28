@@ -353,6 +353,11 @@ const DEFINITIONS = {
             ret: FfiType.Handle,
             hasRustCallStatus: false,
         },
+        "uniffi_mindoodb_rn_fn_func_recover": {
+            args: [FfiType.RustBuffer, FfiType.RustBuffer, FfiType.RustBuffer, FfiType.RustBuffer, FfiType.RustBuffer],
+            ret: FfiType.Handle,
+            hasRustCallStatus: false,
+        },
         "uniffi_mindoodb_rn_fn_func_request_to_join": {
             args: [FfiType.RustBuffer, FfiType.RustBuffer, FfiType.RustBuffer, FfiType.RustBuffer],
             ret: FfiType.Handle,
@@ -824,6 +829,11 @@ const DEFINITIONS = {
             hasRustCallStatus: false,
         },
         "uniffi_mindoodb_rn_checksum_func_open_tenant": {
+            args: [],
+            ret: FfiType.UInt16,
+            hasRustCallStatus: false,
+        },
+        "uniffi_mindoodb_rn_checksum_func_recover": {
             args: [],
             ret: FfiType.UInt16,
             hasRustCallStatus: false,

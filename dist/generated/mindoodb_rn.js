@@ -236,6 +236,46 @@ export async function openTenant(dir, password, asyncOpts_) {
     }
 }
 /**
+ * Makes this device one of somebody who has lost theirs. `help` is `[{ "text", "password" }]`, see `App::recover`.
+ */
+export async function recover(dir, password, device, help, server, asyncOpts_) {
+    const __stack = uniffiIsDebug ? new Error().stack : undefined;
+    try {
+        return await uniffiRustCallAsync(
+        /*rustCaller:*/ uniffiCaller, 
+        /*rustFutureFunc:*/ () => {
+            return nativeModule().uniffi_mindoodb_rn_fn_func_recover(FfiConverterString.lower(dir, nativeModule().rustbuffer_alloc), FfiConverterString.lower(password, nativeModule().rustbuffer_alloc), FfiConverterString.lower(device, nativeModule().rustbuffer_alloc), FfiConverterString.lower(help, nativeModule().rustbuffer_alloc), FfiConverterOptionalString.lower(server, nativeModule().rustbuffer_alloc));
+        }, 
+        /*pollFunc:*/ nativeModule().ffi_mindoodb_rn_rust_future_poll_rust_buffer, 
+        /*cancelFunc:*/ nativeModule().ffi_mindoodb_rn_rust_future_cancel_rust_buffer, 
+        /*completeFunc:*/ nativeModule().ffi_mindoodb_rn_rust_future_complete_rust_buffer, 
+        /*freeFunc:*/ nativeModule().ffi_mindoodb_rn_rust_future_free_rust_buffer, 
+        // Async returns always go through the JS-side converter: the
+        // completed future's value is deserialized here by the
+        // per-callable return-type converter.
+        // Borrowed view over foreign memory: the call site owns the free,
+        // as on the sync paths. Unconditional — a no-op where buffers are
+        // already JS-owned.
+        /*liftFunc:*/ (__rb) => {
+            try {
+                return FfiConverterOptionalTypeMindoo.lift(__rb);
+            }
+            finally {
+                nativeModule().rustbuffer_free(__rb);
+            }
+        }, 
+        /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString), 
+        /*asyncOpts:*/ asyncOpts_, 
+        /*errorHandler:*/ FfiConverterTypeMindooError.lift.bind(FfiConverterTypeMindooError));
+    }
+    catch (__error) {
+        if (uniffiIsDebug && __error instanceof Error) {
+            __error.stack = __stack;
+        }
+        throw __error;
+    }
+}
+/**
  * The same without a link. Returns a text for another device that can let this one in.
  */
 export async function requestToJoin(dir, name, password, device, asyncOpts_) {
@@ -3890,6 +3930,9 @@ function uniffiEnsureInitialized() {
     }
     if (nativeModule().uniffi_mindoodb_rn_checksum_func_open_tenant() !== 55664) {
         throw new UniffiInternalError.ApiChecksumMismatch("uniffi_mindoodb_rn_checksum_func_open_tenant");
+    }
+    if (nativeModule().uniffi_mindoodb_rn_checksum_func_recover() !== 17254) {
+        throw new UniffiInternalError.ApiChecksumMismatch("uniffi_mindoodb_rn_checksum_func_recover");
     }
     if (nativeModule().uniffi_mindoodb_rn_checksum_func_request_to_join() !== 16507) {
         throw new UniffiInternalError.ApiChecksumMismatch("uniffi_mindoodb_rn_checksum_func_request_to_join");

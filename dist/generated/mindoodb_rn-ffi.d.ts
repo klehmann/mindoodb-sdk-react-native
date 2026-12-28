@@ -72,6 +72,7 @@ interface NativeModuleInterface {
     uniffi_mindoodb_rn_fn_func_has_tenant(dir: Uint8Array): bigint;
     uniffi_mindoodb_rn_fn_func_new_password(uniffi_out_err: UniffiRustCallStatus): Uint8Array;
     uniffi_mindoodb_rn_fn_func_open_tenant(dir: Uint8Array, password: Uint8Array): bigint;
+    uniffi_mindoodb_rn_fn_func_recover(dir: Uint8Array, password: Uint8Array, device: Uint8Array, help: Uint8Array, server: Uint8Array): bigint;
     uniffi_mindoodb_rn_fn_func_request_to_join(dir: Uint8Array, name: Uint8Array, password: Uint8Array, device: Uint8Array): bigint;
     uniffi_mindoodb_rn_fn_func_seconds_to_wait(dir: Uint8Array, uniffi_out_err: UniffiRustCallStatus): Uint8Array;
     uniffi_mindoodb_rn_fn_func_set_storage(dir: Uint8Array, storage: Uint8Array): bigint;
@@ -167,6 +168,7 @@ interface NativeModuleInterface {
     uniffi_mindoodb_rn_checksum_func_has_tenant(): number;
     uniffi_mindoodb_rn_checksum_func_new_password(): number;
     uniffi_mindoodb_rn_checksum_func_open_tenant(): number;
+    uniffi_mindoodb_rn_checksum_func_recover(): number;
     uniffi_mindoodb_rn_checksum_func_request_to_join(): number;
     uniffi_mindoodb_rn_checksum_func_seconds_to_wait(): number;
     uniffi_mindoodb_rn_checksum_func_set_storage(): number;

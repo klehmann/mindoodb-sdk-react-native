@@ -129,11 +129,97 @@ a new device. A device that never connects again keeps what it has.
 Everybody who was let in with one of these packages may do that, and so may whoever founded the tenant. An administrator with another
 program can let somebody in without this right. Then `canAddDevices` is false, and the device needs the administrator, as follows.
 
+### An administrator with more than one device
+
+Whoever founds the tenant has the administrator's key, and only on that device. If it is lost, nobody can let people in any more, and if it
+is stolen, the thief is administrator. With a second device you can do better: `share` splits the key, so that each device has a part and
+**any two of them open it together**. It also returns a sheet to print, which stands in for the second device. Call it once, after the
+second device was added:
+
+```ts
+const sheet = await phone.adminKey.share();
+printPage(sheet.code); // best as a QR code. Nobody can show it again
+```
+
+From then on, whatever only an administrator can do fails until the key is open. The app asks for it, with a reason, and it is open for
+five minutes once the person has agreed on another device:
+
+```ts
+if ((await tablet.adminKey.state()).access === 'locked') {
+  await tablet.adminKey.ask('Let Ben in');
+  await tablet.sync();
+}
+
+// On the phone, after a sync. Show the reason, and let the person decide:
+for (const request of await phone.adminKey.requests()) {
+  await phone.adminKey.answer(request, await userConfirmed(request.device, request.reason));
+}
+await phone.sync();
+
+// On the tablet, after a sync:
+if ((await tablet.adminKey.state()).access === 'open') {
+  await tablet.administration.addToGroup('Editors', ['Ben Miller/Acme']);
+}
+```
+
+- **Without the other device**, `adminKey.open` takes the code of the sheet. Alone it opens nothing: it needs a device of the person.
+- **A device that is added while the key is open** gets a part too. Otherwise open the key and call `share` again, with a new sheet.
+- **After a device was lost**, open the key, remove the device, and call `share` again. All earlier parts and sheets are worthless then.
+- `isAdmin` stays true while the key is locked.
+
+### When all devices are lost
+
+What a person has is encrypted with keys that only their devices have, so nobody can bring them back afterwards, not even the
+administrator. A second device is the best protection. These two work without one, and the person has to choose them in time.
+
+**People they trust.** Any two of them together bring the person back. They could also act as the person if they agreed to, so it should be
+people who would not:
+
+```ts
+await anna.recovery.setContacts(['Ben Miller/Acme', 'Cleo Jones/Acme', 'Dora Lee/Acme']);
+```
+
+When Anna has lost her phone, she calls two of them. Each makes a text to send her and a password to tell her on the phone, and her new
+device takes both:
+
+```ts
+// Ben, and Cleo the same way:
+const help = await ben.recovery.help('Anna Smith/Acme');
+
+// Anna:
+const back = await Tenant.recover(directory, {
+  password,
+  device: "Anna's new phone",
+  help: [{ text: textOfBen, password: passwordOfBen }, { text: textOfCleo, password: passwordOfCleo }],
+});
+```
+
+She has all her data again, and what the two gave her is worthless from then on. If `recover` returns nothing, the server wants to be left
+alone for a moment: go on with `Tenant.enter`.
+
+**A sheet of paper** with a password that only the person knows. `recovery.createSheet(password)` returns the text to print, and
+`Tenant.recover` takes it as the only `help`. It works more than once, and a new sheet makes the earlier one worthless.
+
+`recovery.protection()` says what a person has of all this, which is a good reason to remind them: `isProtected` is false as long as losing
+this device would lose everything. The administrator's key is not part of it. That is what the sheet of `adminKey.share` is for.
+
 ### Without a link, or with the administrator's help
 
 The text of `requestToJoin` works for other people too: the administrator reads it with `readRequest` and decides about it as in step 3
 above, and the device enters with the address of the server. If a request names the administrator's own person, `isOwnName` is true, and
 `addOwnDevice` is the better answer.
+
+```ts
+// Ben: makes his keys. The text has only public keys in it, and goes to Anna.
+const text = await Tenant.requestToJoin(directory, { name: 'Ben Miller/Acme', password, device: "Ben's phone" });
+
+// Anna, who founded the tenant:
+const request = await team.readRequest(text);
+if (await userConfirmed(request.device, request.code)) await team.decideRequest(request, true);
+
+// Ben, once she did:
+const bens = await Tenant.enter(directory, { password, server: 'https://db.example.com' });
+```
 
 An administrator can let a second device of Anna in like this, or by a link that she follows under the same name. But nobody other than
 Anna can give it her personal key, not even the administrator. So one of her other devices has to approve it.
@@ -205,7 +291,7 @@ If the connection breaks or the app is closed, nothing is lost: the next sync go
 ### Without a server, from device to device
 
 Devices of a tenant can also sync with each other: in the same Wi-Fi without any internet, and over the internet by a direct
-connection. Nobody has to type an address. The devices have to know each other from one earlier sync with the server; after that they
+connection. A browser can only do the second. Nobody has to type an address. The devices have to know each other from one earlier sync with the server; after that they
 do not need it any more.
 
 ```ts
@@ -238,6 +324,23 @@ And in the sections below: [find words](#words), [find what means the same](#nea
 [earlier states and conflicts](#as-it-was-and-at-the-same-time), [attach files](#files-that-travel-with-your-documents),
 [where the data is, and in which format](#your-data-on-the-device), [another password](#the-password).
 
+### Write, read, change, delete
+
+A database is there as soon as something is written to it. `update` sets the fields it names and leaves the others alone. Something inside
+of an object, a list or a text is better changed with [`edit`](#values-that-merge).
+
+```ts
+const notes = team.database('notes');
+const id = await notes.create({ title: 'Milk', done: false });
+
+const note = await notes.document(id); // undefined if there is no such document
+console.log(note?.title);
+
+await notes.update(id, { done: true });
+await notes.delete(id);
+await notes.undelete(id); // it was only marked as deleted
+```
+
 ### Which documents
 
 ```ts
@@ -258,6 +361,18 @@ await db.enableQueriesIn({ fields: ['address.city'], indexes: [['state', 'date']
 ```
 
 Whatever else [the queries of MindooDB](https://github.com/klehmann/MindooDB/blob/main/docs/adhoc-queries.md) can do, `query` takes as JSON.
+
+### Count and add up
+
+Without a list: how many there are of each kind, with the sum, average, smallest or largest of a field.
+
+```ts
+const { groups } = await team.database('orders').aggregate({
+  groupBy: ['region'],
+  totals: { revenue: { op: 'sum', field: 'amount' }, average: { op: 'avg', field: 'amount' } },
+});
+for (const { key, count, totals } of groups) console.log(key[0], count, totals.revenue);
+```
 
 ### Words
 
@@ -580,12 +695,29 @@ console.log(found[0].includes?.customer.fields.name);
 
 ### History
 
-Every change is kept, with who made it and when. Going back is a new change, so nothing is lost by it.
+A document is the sum of its changes, and each is kept with who made it and when. That is what the history lists, and the next two
+sections use the same changes: a document as it was after one of them, and a whole database as it was at a time.
 
 ```ts
-const { changes } = await db.history(id); // the newest first
-const before = await db.documentAfter(id, changes[1]);
-await db.restore(id, changes[1]);
+// 50 at a time, the oldest first
+const { changes, next } = await db.history(id);
+for (const change of changes) console.log(change.date, change.by, change.kind);
+// next: null at the end, or for the next page: history(id, next)
+```
+
+The document as it was after a change, only to look at:
+
+```ts
+// change: the one somebody picked in the history
+const before = await db.documentAfter(id, change);
+console.log(before?.title);
+```
+
+And back to it. That is one more change on top: fields and files read as they did then, what came in between stays in the history, and
+the step back can be taken back the same way. A deleted document is there again.
+
+```ts
+await db.restore(id, change);
 ```
 
 ### What changed since
@@ -653,6 +785,13 @@ again. They are not encrypted.
 ```ts
 const yesterday = db.asOf(new Date(Date.now() - 86_400_000));
 const then = await yesterday.query({ filter: eq(field('open'), true) });
+```
+
+Nothing can be written there. To bring something back, read it there and write it to the database of today:
+
+```ts
+const old = await yesterday.document(id);
+if (old) await db.update(id, { title: old.title });
 ```
 
 It goes by the clocks of the devices. If somebody could gain from a wrong clock, say `confirmed`: then only what a server had received by
@@ -805,7 +944,8 @@ app is ended in the middle of it, either the old or the new password is right, n
 
 - **It is only for this device.** Each device has its own password; the others and the server do not learn of the change.
 - **It protects from now on.** The keys behind the password stay the same. Who has a copy of the files from before and the old password can
-  still open that copy. It does not lock out a lost device either; an administrator has to revoke that device, which this SDK cannot do yet.
+  still open that copy. It does not lock out a lost device either; an administrator has to
+  [remove that device](#groups-rights-and-people-who-leave).
 - **Nobody can reset it.** Without the password the data on this device is lost. If others have the tenant too, delete the directory and
   join again; another device of yours can [let this one in](#another-device-of-your-own). If this was the only device,
   everything is lost, also what is on a server, because nobody else has the keys.
@@ -850,8 +990,8 @@ await team.deleteFromDevice();
 team.close();
 ```
 
-Afterwards the device has to join again, as a new one. This fails, too, if there are unsent changes. It also fails on the device that founded
-the tenant, because only that one has the administrator's keys: without them nobody can let others in any more. `anyway` deletes it all the
-same. Your own files in the directory stay.
+Afterwards the device has to join again, as a new one. This fails, too, if there are unsent changes. It also fails on a device
+that alone has the administrator's key, as the one that founded the tenant until `adminKey.share` was called: without the key nobody can let
+others in any more. `anyway` deletes it all the same. Your own files in the directory stay.
 
 If nobody knows the password any more, `Tenant.delete` takes the directory and needs none. It does not ask about unsent changes.
