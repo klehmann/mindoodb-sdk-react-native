@@ -338,6 +338,11 @@ const DEFINITIONS = {
             ret: FfiType.Handle,
             hasRustCallStatus: false,
         },
+        "uniffi_mindoodb_rn_fn_func_guest": {
+            args: [FfiType.RustBuffer],
+            ret: FfiType.Handle,
+            hasRustCallStatus: false,
+        },
         "uniffi_mindoodb_rn_fn_func_has_tenant": {
             args: [FfiType.RustBuffer],
             ret: FfiType.Handle,
@@ -814,6 +819,11 @@ const DEFINITIONS = {
             hasRustCallStatus: false,
         },
         "uniffi_mindoodb_rn_checksum_func_enter": {
+            args: [],
+            ret: FfiType.UInt16,
+            hasRustCallStatus: false,
+        },
+        "uniffi_mindoodb_rn_checksum_func_guest": {
             args: [],
             ret: FfiType.UInt16,
             hasRustCallStatus: false,

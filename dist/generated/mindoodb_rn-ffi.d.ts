@@ -69,6 +69,7 @@ interface NativeModuleInterface {
     uniffi_mindoodb_rn_fn_func_delete_at(dir: Uint8Array): bigint;
     uniffi_mindoodb_rn_fn_func_end_all_changes(uniffi_out_err: UniffiRustCallStatus): void;
     uniffi_mindoodb_rn_fn_func_enter(dir: Uint8Array, password: Uint8Array, server: Uint8Array): bigint;
+    uniffi_mindoodb_rn_fn_func_guest(request: Uint8Array): bigint;
     uniffi_mindoodb_rn_fn_func_has_tenant(dir: Uint8Array): bigint;
     uniffi_mindoodb_rn_fn_func_new_password(uniffi_out_err: UniffiRustCallStatus): Uint8Array;
     uniffi_mindoodb_rn_fn_func_open_tenant(dir: Uint8Array, password: Uint8Array): bigint;
@@ -165,6 +166,7 @@ interface NativeModuleInterface {
     uniffi_mindoodb_rn_checksum_func_delete_at(): number;
     uniffi_mindoodb_rn_checksum_func_end_all_changes(): number;
     uniffi_mindoodb_rn_checksum_func_enter(): number;
+    uniffi_mindoodb_rn_checksum_func_guest(): number;
     uniffi_mindoodb_rn_checksum_func_has_tenant(): number;
     uniffi_mindoodb_rn_checksum_func_new_password(): number;
     uniffi_mindoodb_rn_checksum_func_open_tenant(): number;

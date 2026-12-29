@@ -50,7 +50,7 @@ export async function askToJoin(dir, link, name, password, device, asyncOpts_) {
     }
     catch (__error) {
         if (uniffiIsDebug && __error instanceof Error) {
-            __error.stack = __stack;
+            __error.stack = __stack?.replace(/^Error(?=\n)/, () => String(__error));
         }
         throw __error;
     }
@@ -80,7 +80,7 @@ export async function createTenant(dir, label, name, password, asyncOpts_) {
     }
     catch (__error) {
         if (uniffiIsDebug && __error instanceof Error) {
-            __error.stack = __stack;
+            __error.stack = __stack?.replace(/^Error(?=\n)/, () => String(__error));
         }
         throw __error;
     }
@@ -107,7 +107,7 @@ export async function deleteAt(dir, asyncOpts_) {
     }
     catch (__error) {
         if (uniffiIsDebug && __error instanceof Error) {
-            __error.stack = __stack;
+            __error.stack = __stack?.replace(/^Error(?=\n)/, () => String(__error));
         }
         throw __error;
     }
@@ -158,7 +158,47 @@ export async function enter(dir, password, server, asyncOpts_) {
     }
     catch (__error) {
         if (uniffiIsDebug && __error instanceof Error) {
-            __error.stack = __stack;
+            __error.stack = __stack?.replace(/^Error(?=\n)/, () => String(__error));
+        }
+        throw __error;
+    }
+}
+/**
+ * What guests do with a link, see `App::guest`.
+ */
+export async function guest(request, asyncOpts_) {
+    const __stack = uniffiIsDebug ? new Error().stack : undefined;
+    try {
+        return await uniffiRustCallAsync(
+        /*rustCaller:*/ uniffiCaller, 
+        /*rustFutureFunc:*/ () => {
+            return nativeModule().uniffi_mindoodb_rn_fn_func_guest(FfiConverterString.lower(request, nativeModule().rustbuffer_alloc));
+        }, 
+        /*pollFunc:*/ nativeModule().ffi_mindoodb_rn_rust_future_poll_rust_buffer, 
+        /*cancelFunc:*/ nativeModule().ffi_mindoodb_rn_rust_future_cancel_rust_buffer, 
+        /*completeFunc:*/ nativeModule().ffi_mindoodb_rn_rust_future_complete_rust_buffer, 
+        /*freeFunc:*/ nativeModule().ffi_mindoodb_rn_rust_future_free_rust_buffer, 
+        // Async returns always go through the JS-side converter: the
+        // completed future's value is deserialized here by the
+        // per-callable return-type converter.
+        // Borrowed view over foreign memory: the call site owns the free,
+        // as on the sync paths. Unconditional — a no-op where buffers are
+        // already JS-owned.
+        /*liftFunc:*/ (__rb) => {
+            try {
+                return FfiConverterString.lift(__rb);
+            }
+            finally {
+                nativeModule().rustbuffer_free(__rb);
+            }
+        }, 
+        /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString), 
+        /*asyncOpts:*/ asyncOpts_, 
+        /*errorHandler:*/ FfiConverterTypeMindooError.lift.bind(FfiConverterTypeMindooError));
+    }
+    catch (__error) {
+        if (uniffiIsDebug && __error instanceof Error) {
+            __error.stack = __stack?.replace(/^Error(?=\n)/, () => String(__error));
         }
         throw __error;
     }
@@ -187,7 +227,7 @@ export async function hasTenant(dir, asyncOpts_) {
     }
     catch (__error) {
         if (uniffiIsDebug && __error instanceof Error) {
-            __error.stack = __stack;
+            __error.stack = __stack?.replace(/^Error(?=\n)/, () => String(__error));
         }
         throw __error;
     }
@@ -230,7 +270,7 @@ export async function openTenant(dir, password, asyncOpts_) {
     }
     catch (__error) {
         if (uniffiIsDebug && __error instanceof Error) {
-            __error.stack = __stack;
+            __error.stack = __stack?.replace(/^Error(?=\n)/, () => String(__error));
         }
         throw __error;
     }
@@ -270,7 +310,7 @@ export async function recover(dir, password, device, help, server, asyncOpts_) {
     }
     catch (__error) {
         if (uniffiIsDebug && __error instanceof Error) {
-            __error.stack = __stack;
+            __error.stack = __stack?.replace(/^Error(?=\n)/, () => String(__error));
         }
         throw __error;
     }
@@ -310,7 +350,7 @@ export async function requestToJoin(dir, name, password, device, asyncOpts_) {
     }
     catch (__error) {
         if (uniffiIsDebug && __error instanceof Error) {
-            __error.stack = __stack;
+            __error.stack = __stack?.replace(/^Error(?=\n)/, () => String(__error));
         }
         throw __error;
     }
@@ -353,7 +393,7 @@ export async function setStorage(dir, storage, asyncOpts_) {
     }
     catch (__error) {
         if (uniffiIsDebug && __error instanceof Error) {
-            __error.stack = __stack;
+            __error.stack = __stack?.replace(/^Error(?=\n)/, () => String(__error));
         }
         throw __error;
     }
@@ -393,7 +433,7 @@ export async function waitingCode(dir, asyncOpts_) {
     }
     catch (__error) {
         if (uniffiIsDebug && __error instanceof Error) {
-            __error.stack = __stack;
+            __error.stack = __stack?.replace(/^Error(?=\n)/, () => String(__error));
         }
         throw __error;
     }
@@ -433,7 +473,7 @@ export async function waitingRequest(dir, asyncOpts_) {
     }
     catch (__error) {
         if (uniffiIsDebug && __error instanceof Error) {
-            __error.stack = __stack;
+            __error.stack = __stack?.replace(/^Error(?=\n)/, () => String(__error));
         }
         throw __error;
     }
@@ -746,6 +786,7 @@ export const MindooError = (() => {
         tag = MindooError_Tags.Failed;
         constructor(message) {
             super("MindooError", "Failed", message);
+            this.message = message;
         }
         static instanceOf(e) {
             return (instanceOf(e) && e[variantOrdinalSymbol] === 1);
@@ -900,7 +941,7 @@ export class Changes extends UniffiAbstractObject {
         }
         catch (__error) {
             if (uniffiIsDebug && __error instanceof Error) {
-                __error.stack = __stack;
+                __error.stack = __stack?.replace(/^Error(?=\n)/, () => String(__error));
             }
             throw __error;
         }
@@ -923,7 +964,7 @@ export class Changes extends UniffiAbstractObject {
         }
         catch (__error) {
             if (uniffiIsDebug && __error instanceof Error) {
-                __error.stack = __stack;
+                __error.stack = __stack?.replace(/^Error(?=\n)/, () => String(__error));
             }
             throw __error;
         }
@@ -1040,7 +1081,7 @@ export class FileReader extends UniffiAbstractObject {
         }
         catch (__error) {
             if (uniffiIsDebug && __error instanceof Error) {
-                __error.stack = __stack;
+                __error.stack = __stack?.replace(/^Error(?=\n)/, () => String(__error));
             }
             throw __error;
         }
@@ -1147,7 +1188,7 @@ export class FileWriter extends UniffiAbstractObject {
         }
         catch (__error) {
             if (uniffiIsDebug && __error instanceof Error) {
-                __error.stack = __stack;
+                __error.stack = __stack?.replace(/^Error(?=\n)/, () => String(__error));
             }
             throw __error;
         }
@@ -1187,7 +1228,7 @@ export class FileWriter extends UniffiAbstractObject {
         }
         catch (__error) {
             if (uniffiIsDebug && __error instanceof Error) {
-                __error.stack = __stack;
+                __error.stack = __stack?.replace(/^Error(?=\n)/, () => String(__error));
             }
             throw __error;
         }
@@ -1211,7 +1252,7 @@ export class FileWriter extends UniffiAbstractObject {
         }
         catch (__error) {
             if (uniffiIsDebug && __error instanceof Error) {
-                __error.stack = __stack;
+                __error.stack = __stack?.replace(/^Error(?=\n)/, () => String(__error));
             }
             throw __error;
         }
@@ -1327,7 +1368,7 @@ export class SyncRun extends UniffiAbstractObject {
         }
         catch (__error) {
             if (uniffiIsDebug && __error instanceof Error) {
-                __error.stack = __stack;
+                __error.stack = __stack?.replace(/^Error(?=\n)/, () => String(__error));
             }
             throw __error;
         }
@@ -1367,7 +1408,7 @@ export class SyncRun extends UniffiAbstractObject {
         }
         catch (__error) {
             if (uniffiIsDebug && __error instanceof Error) {
-                __error.stack = __stack;
+                __error.stack = __stack?.replace(/^Error(?=\n)/, () => String(__error));
             }
             throw __error;
         }
@@ -1481,7 +1522,7 @@ export class ViewWalk extends UniffiAbstractObject {
         }
         catch (__error) {
             if (uniffiIsDebug && __error instanceof Error) {
-                __error.stack = __stack;
+                __error.stack = __stack?.replace(/^Error(?=\n)/, () => String(__error));
             }
             throw __error;
         }
@@ -1595,7 +1636,7 @@ export class Mindoo extends UniffiAbstractObject {
         }
         catch (__error) {
             if (uniffiIsDebug && __error instanceof Error) {
-                __error.stack = __stack;
+                __error.stack = __stack?.replace(/^Error(?=\n)/, () => String(__error));
             }
             throw __error;
         }
@@ -1635,7 +1676,7 @@ export class Mindoo extends UniffiAbstractObject {
         }
         catch (__error) {
             if (uniffiIsDebug && __error instanceof Error) {
-                __error.stack = __stack;
+                __error.stack = __stack?.replace(/^Error(?=\n)/, () => String(__error));
             }
             throw __error;
         }
@@ -1662,7 +1703,7 @@ export class Mindoo extends UniffiAbstractObject {
         }
         catch (__error) {
             if (uniffiIsDebug && __error instanceof Error) {
-                __error.stack = __stack;
+                __error.stack = __stack?.replace(/^Error(?=\n)/, () => String(__error));
             }
             throw __error;
         }
@@ -1702,7 +1743,7 @@ export class Mindoo extends UniffiAbstractObject {
         }
         catch (__error) {
             if (uniffiIsDebug && __error instanceof Error) {
-                __error.stack = __stack;
+                __error.stack = __stack?.replace(/^Error(?=\n)/, () => String(__error));
             }
             throw __error;
         }
@@ -1732,7 +1773,7 @@ export class Mindoo extends UniffiAbstractObject {
         }
         catch (__error) {
             if (uniffiIsDebug && __error instanceof Error) {
-                __error.stack = __stack;
+                __error.stack = __stack?.replace(/^Error(?=\n)/, () => String(__error));
             }
             throw __error;
         }
@@ -1762,7 +1803,7 @@ export class Mindoo extends UniffiAbstractObject {
         }
         catch (__error) {
             if (uniffiIsDebug && __error instanceof Error) {
-                __error.stack = __stack;
+                __error.stack = __stack?.replace(/^Error(?=\n)/, () => String(__error));
             }
             throw __error;
         }
@@ -1799,7 +1840,7 @@ export class Mindoo extends UniffiAbstractObject {
         }
         catch (__error) {
             if (uniffiIsDebug && __error instanceof Error) {
-                __error.stack = __stack;
+                __error.stack = __stack?.replace(/^Error(?=\n)/, () => String(__error));
             }
             throw __error;
         }
@@ -1826,7 +1867,7 @@ export class Mindoo extends UniffiAbstractObject {
         }
         catch (__error) {
             if (uniffiIsDebug && __error instanceof Error) {
-                __error.stack = __stack;
+                __error.stack = __stack?.replace(/^Error(?=\n)/, () => String(__error));
             }
             throw __error;
         }
@@ -1856,7 +1897,7 @@ export class Mindoo extends UniffiAbstractObject {
         }
         catch (__error) {
             if (uniffiIsDebug && __error instanceof Error) {
-                __error.stack = __stack;
+                __error.stack = __stack?.replace(/^Error(?=\n)/, () => String(__error));
             }
             throw __error;
         }
@@ -1897,7 +1938,7 @@ export class Mindoo extends UniffiAbstractObject {
         }
         catch (__error) {
             if (uniffiIsDebug && __error instanceof Error) {
-                __error.stack = __stack;
+                __error.stack = __stack?.replace(/^Error(?=\n)/, () => String(__error));
             }
             throw __error;
         }
@@ -1937,7 +1978,7 @@ export class Mindoo extends UniffiAbstractObject {
         }
         catch (__error) {
             if (uniffiIsDebug && __error instanceof Error) {
-                __error.stack = __stack;
+                __error.stack = __stack?.replace(/^Error(?=\n)/, () => String(__error));
             }
             throw __error;
         }
@@ -1977,7 +2018,7 @@ export class Mindoo extends UniffiAbstractObject {
         }
         catch (__error) {
             if (uniffiIsDebug && __error instanceof Error) {
-                __error.stack = __stack;
+                __error.stack = __stack?.replace(/^Error(?=\n)/, () => String(__error));
             }
             throw __error;
         }
@@ -2018,7 +2059,7 @@ export class Mindoo extends UniffiAbstractObject {
         }
         catch (__error) {
             if (uniffiIsDebug && __error instanceof Error) {
-                __error.stack = __stack;
+                __error.stack = __stack?.replace(/^Error(?=\n)/, () => String(__error));
             }
             throw __error;
         }
@@ -2058,7 +2099,7 @@ export class Mindoo extends UniffiAbstractObject {
         }
         catch (__error) {
             if (uniffiIsDebug && __error instanceof Error) {
-                __error.stack = __stack;
+                __error.stack = __stack?.replace(/^Error(?=\n)/, () => String(__error));
             }
             throw __error;
         }
@@ -2085,7 +2126,7 @@ export class Mindoo extends UniffiAbstractObject {
         }
         catch (__error) {
             if (uniffiIsDebug && __error instanceof Error) {
-                __error.stack = __stack;
+                __error.stack = __stack?.replace(/^Error(?=\n)/, () => String(__error));
             }
             throw __error;
         }
@@ -2109,7 +2150,7 @@ export class Mindoo extends UniffiAbstractObject {
         }
         catch (__error) {
             if (uniffiIsDebug && __error instanceof Error) {
-                __error.stack = __stack;
+                __error.stack = __stack?.replace(/^Error(?=\n)/, () => String(__error));
             }
             throw __error;
         }
@@ -2136,7 +2177,7 @@ export class Mindoo extends UniffiAbstractObject {
         }
         catch (__error) {
             if (uniffiIsDebug && __error instanceof Error) {
-                __error.stack = __stack;
+                __error.stack = __stack?.replace(/^Error(?=\n)/, () => String(__error));
             }
             throw __error;
         }
@@ -2160,7 +2201,7 @@ export class Mindoo extends UniffiAbstractObject {
         }
         catch (__error) {
             if (uniffiIsDebug && __error instanceof Error) {
-                __error.stack = __stack;
+                __error.stack = __stack?.replace(/^Error(?=\n)/, () => String(__error));
             }
             throw __error;
         }
@@ -2187,7 +2228,7 @@ export class Mindoo extends UniffiAbstractObject {
         }
         catch (__error) {
             if (uniffiIsDebug && __error instanceof Error) {
-                __error.stack = __stack;
+                __error.stack = __stack?.replace(/^Error(?=\n)/, () => String(__error));
             }
             throw __error;
         }
@@ -2243,7 +2284,7 @@ export class Mindoo extends UniffiAbstractObject {
         }
         catch (__error) {
             if (uniffiIsDebug && __error instanceof Error) {
-                __error.stack = __stack;
+                __error.stack = __stack?.replace(/^Error(?=\n)/, () => String(__error));
             }
             throw __error;
         }
@@ -2267,7 +2308,7 @@ export class Mindoo extends UniffiAbstractObject {
         }
         catch (__error) {
             if (uniffiIsDebug && __error instanceof Error) {
-                __error.stack = __stack;
+                __error.stack = __stack?.replace(/^Error(?=\n)/, () => String(__error));
             }
             throw __error;
         }
@@ -2307,7 +2348,7 @@ export class Mindoo extends UniffiAbstractObject {
         }
         catch (__error) {
             if (uniffiIsDebug && __error instanceof Error) {
-                __error.stack = __stack;
+                __error.stack = __stack?.replace(/^Error(?=\n)/, () => String(__error));
             }
             throw __error;
         }
@@ -2347,7 +2388,7 @@ export class Mindoo extends UniffiAbstractObject {
         }
         catch (__error) {
             if (uniffiIsDebug && __error instanceof Error) {
-                __error.stack = __stack;
+                __error.stack = __stack?.replace(/^Error(?=\n)/, () => String(__error));
             }
             throw __error;
         }
@@ -2388,7 +2429,7 @@ export class Mindoo extends UniffiAbstractObject {
         }
         catch (__error) {
             if (uniffiIsDebug && __error instanceof Error) {
-                __error.stack = __stack;
+                __error.stack = __stack?.replace(/^Error(?=\n)/, () => String(__error));
             }
             throw __error;
         }
@@ -2428,7 +2469,7 @@ export class Mindoo extends UniffiAbstractObject {
         }
         catch (__error) {
             if (uniffiIsDebug && __error instanceof Error) {
-                __error.stack = __stack;
+                __error.stack = __stack?.replace(/^Error(?=\n)/, () => String(__error));
             }
             throw __error;
         }
@@ -2468,7 +2509,7 @@ export class Mindoo extends UniffiAbstractObject {
         }
         catch (__error) {
             if (uniffiIsDebug && __error instanceof Error) {
-                __error.stack = __stack;
+                __error.stack = __stack?.replace(/^Error(?=\n)/, () => String(__error));
             }
             throw __error;
         }
@@ -2508,7 +2549,7 @@ export class Mindoo extends UniffiAbstractObject {
         }
         catch (__error) {
             if (uniffiIsDebug && __error instanceof Error) {
-                __error.stack = __stack;
+                __error.stack = __stack?.replace(/^Error(?=\n)/, () => String(__error));
             }
             throw __error;
         }
@@ -2536,7 +2577,7 @@ export class Mindoo extends UniffiAbstractObject {
         }
         catch (__error) {
             if (uniffiIsDebug && __error instanceof Error) {
-                __error.stack = __stack;
+                __error.stack = __stack?.replace(/^Error(?=\n)/, () => String(__error));
             }
             throw __error;
         }
@@ -2576,7 +2617,7 @@ export class Mindoo extends UniffiAbstractObject {
         }
         catch (__error) {
             if (uniffiIsDebug && __error instanceof Error) {
-                __error.stack = __stack;
+                __error.stack = __stack?.replace(/^Error(?=\n)/, () => String(__error));
             }
             throw __error;
         }
@@ -2613,7 +2654,7 @@ export class Mindoo extends UniffiAbstractObject {
         }
         catch (__error) {
             if (uniffiIsDebug && __error instanceof Error) {
-                __error.stack = __stack;
+                __error.stack = __stack?.replace(/^Error(?=\n)/, () => String(__error));
             }
             throw __error;
         }
@@ -2653,7 +2694,7 @@ export class Mindoo extends UniffiAbstractObject {
         }
         catch (__error) {
             if (uniffiIsDebug && __error instanceof Error) {
-                __error.stack = __stack;
+                __error.stack = __stack?.replace(/^Error(?=\n)/, () => String(__error));
             }
             throw __error;
         }
@@ -2690,7 +2731,7 @@ export class Mindoo extends UniffiAbstractObject {
         }
         catch (__error) {
             if (uniffiIsDebug && __error instanceof Error) {
-                __error.stack = __stack;
+                __error.stack = __stack?.replace(/^Error(?=\n)/, () => String(__error));
             }
             throw __error;
         }
@@ -2730,7 +2771,7 @@ export class Mindoo extends UniffiAbstractObject {
         }
         catch (__error) {
             if (uniffiIsDebug && __error instanceof Error) {
-                __error.stack = __stack;
+                __error.stack = __stack?.replace(/^Error(?=\n)/, () => String(__error));
             }
             throw __error;
         }
@@ -2770,7 +2811,7 @@ export class Mindoo extends UniffiAbstractObject {
         }
         catch (__error) {
             if (uniffiIsDebug && __error instanceof Error) {
-                __error.stack = __stack;
+                __error.stack = __stack?.replace(/^Error(?=\n)/, () => String(__error));
             }
             throw __error;
         }
@@ -2810,7 +2851,7 @@ export class Mindoo extends UniffiAbstractObject {
         }
         catch (__error) {
             if (uniffiIsDebug && __error instanceof Error) {
-                __error.stack = __stack;
+                __error.stack = __stack?.replace(/^Error(?=\n)/, () => String(__error));
             }
             throw __error;
         }
@@ -2848,7 +2889,7 @@ export class Mindoo extends UniffiAbstractObject {
         }
         catch (__error) {
             if (uniffiIsDebug && __error instanceof Error) {
-                __error.stack = __stack;
+                __error.stack = __stack?.replace(/^Error(?=\n)/, () => String(__error));
             }
             throw __error;
         }
@@ -2892,7 +2933,7 @@ export class Mindoo extends UniffiAbstractObject {
         }
         catch (__error) {
             if (uniffiIsDebug && __error instanceof Error) {
-                __error.stack = __stack;
+                __error.stack = __stack?.replace(/^Error(?=\n)/, () => String(__error));
             }
             throw __error;
         }
@@ -2932,7 +2973,7 @@ export class Mindoo extends UniffiAbstractObject {
         }
         catch (__error) {
             if (uniffiIsDebug && __error instanceof Error) {
-                __error.stack = __stack;
+                __error.stack = __stack?.replace(/^Error(?=\n)/, () => String(__error));
             }
             throw __error;
         }
@@ -2972,7 +3013,7 @@ export class Mindoo extends UniffiAbstractObject {
         }
         catch (__error) {
             if (uniffiIsDebug && __error instanceof Error) {
-                __error.stack = __stack;
+                __error.stack = __stack?.replace(/^Error(?=\n)/, () => String(__error));
             }
             throw __error;
         }
@@ -2999,7 +3040,7 @@ export class Mindoo extends UniffiAbstractObject {
         }
         catch (__error) {
             if (uniffiIsDebug && __error instanceof Error) {
-                __error.stack = __stack;
+                __error.stack = __stack?.replace(/^Error(?=\n)/, () => String(__error));
             }
             throw __error;
         }
@@ -3039,7 +3080,7 @@ export class Mindoo extends UniffiAbstractObject {
         }
         catch (__error) {
             if (uniffiIsDebug && __error instanceof Error) {
-                __error.stack = __stack;
+                __error.stack = __stack?.replace(/^Error(?=\n)/, () => String(__error));
             }
             throw __error;
         }
@@ -3066,7 +3107,7 @@ export class Mindoo extends UniffiAbstractObject {
         }
         catch (__error) {
             if (uniffiIsDebug && __error instanceof Error) {
-                __error.stack = __stack;
+                __error.stack = __stack?.replace(/^Error(?=\n)/, () => String(__error));
             }
             throw __error;
         }
@@ -3094,7 +3135,7 @@ export class Mindoo extends UniffiAbstractObject {
         }
         catch (__error) {
             if (uniffiIsDebug && __error instanceof Error) {
-                __error.stack = __stack;
+                __error.stack = __stack?.replace(/^Error(?=\n)/, () => String(__error));
             }
             throw __error;
         }
@@ -3134,7 +3175,7 @@ export class Mindoo extends UniffiAbstractObject {
         }
         catch (__error) {
             if (uniffiIsDebug && __error instanceof Error) {
-                __error.stack = __stack;
+                __error.stack = __stack?.replace(/^Error(?=\n)/, () => String(__error));
             }
             throw __error;
         }
@@ -3164,7 +3205,7 @@ export class Mindoo extends UniffiAbstractObject {
         }
         catch (__error) {
             if (uniffiIsDebug && __error instanceof Error) {
-                __error.stack = __stack;
+                __error.stack = __stack?.replace(/^Error(?=\n)/, () => String(__error));
             }
             throw __error;
         }
@@ -3204,7 +3245,7 @@ export class Mindoo extends UniffiAbstractObject {
         }
         catch (__error) {
             if (uniffiIsDebug && __error instanceof Error) {
-                __error.stack = __stack;
+                __error.stack = __stack?.replace(/^Error(?=\n)/, () => String(__error));
             }
             throw __error;
         }
@@ -3228,7 +3269,7 @@ export class Mindoo extends UniffiAbstractObject {
         }
         catch (__error) {
             if (uniffiIsDebug && __error instanceof Error) {
-                __error.stack = __stack;
+                __error.stack = __stack?.replace(/^Error(?=\n)/, () => String(__error));
             }
             throw __error;
         }
@@ -3252,7 +3293,7 @@ export class Mindoo extends UniffiAbstractObject {
         }
         catch (__error) {
             if (uniffiIsDebug && __error instanceof Error) {
-                __error.stack = __stack;
+                __error.stack = __stack?.replace(/^Error(?=\n)/, () => String(__error));
             }
             throw __error;
         }
@@ -3276,7 +3317,7 @@ export class Mindoo extends UniffiAbstractObject {
         }
         catch (__error) {
             if (uniffiIsDebug && __error instanceof Error) {
-                __error.stack = __stack;
+                __error.stack = __stack?.replace(/^Error(?=\n)/, () => String(__error));
             }
             throw __error;
         }
@@ -3303,7 +3344,7 @@ export class Mindoo extends UniffiAbstractObject {
         }
         catch (__error) {
             if (uniffiIsDebug && __error instanceof Error) {
-                __error.stack = __stack;
+                __error.stack = __stack?.replace(/^Error(?=\n)/, () => String(__error));
             }
             throw __error;
         }
@@ -3343,7 +3384,7 @@ export class Mindoo extends UniffiAbstractObject {
         }
         catch (__error) {
             if (uniffiIsDebug && __error instanceof Error) {
-                __error.stack = __stack;
+                __error.stack = __stack?.replace(/^Error(?=\n)/, () => String(__error));
             }
             throw __error;
         }
@@ -3379,7 +3420,7 @@ export class Mindoo extends UniffiAbstractObject {
         }
         catch (__error) {
             if (uniffiIsDebug && __error instanceof Error) {
-                __error.stack = __stack;
+                __error.stack = __stack?.replace(/^Error(?=\n)/, () => String(__error));
             }
             throw __error;
         }
@@ -3409,7 +3450,7 @@ export class Mindoo extends UniffiAbstractObject {
         }
         catch (__error) {
             if (uniffiIsDebug && __error instanceof Error) {
-                __error.stack = __stack;
+                __error.stack = __stack?.replace(/^Error(?=\n)/, () => String(__error));
             }
             throw __error;
         }
@@ -3437,7 +3478,7 @@ export class Mindoo extends UniffiAbstractObject {
         }
         catch (__error) {
             if (uniffiIsDebug && __error instanceof Error) {
-                __error.stack = __stack;
+                __error.stack = __stack?.replace(/^Error(?=\n)/, () => String(__error));
             }
             throw __error;
         }
@@ -3464,7 +3505,7 @@ export class Mindoo extends UniffiAbstractObject {
         }
         catch (__error) {
             if (uniffiIsDebug && __error instanceof Error) {
-                __error.stack = __stack;
+                __error.stack = __stack?.replace(/^Error(?=\n)/, () => String(__error));
             }
             throw __error;
         }
@@ -3492,7 +3533,7 @@ export class Mindoo extends UniffiAbstractObject {
         }
         catch (__error) {
             if (uniffiIsDebug && __error instanceof Error) {
-                __error.stack = __stack;
+                __error.stack = __stack?.replace(/^Error(?=\n)/, () => String(__error));
             }
             throw __error;
         }
@@ -3515,7 +3556,7 @@ export class Mindoo extends UniffiAbstractObject {
         }
         catch (__error) {
             if (uniffiIsDebug && __error instanceof Error) {
-                __error.stack = __stack;
+                __error.stack = __stack?.replace(/^Error(?=\n)/, () => String(__error));
             }
             throw __error;
         }
@@ -3578,7 +3619,7 @@ export class Mindoo extends UniffiAbstractObject {
         }
         catch (__error) {
             if (uniffiIsDebug && __error instanceof Error) {
-                __error.stack = __stack;
+                __error.stack = __stack?.replace(/^Error(?=\n)/, () => String(__error));
             }
             throw __error;
         }
@@ -3602,7 +3643,7 @@ export class Mindoo extends UniffiAbstractObject {
         }
         catch (__error) {
             if (uniffiIsDebug && __error instanceof Error) {
-                __error.stack = __stack;
+                __error.stack = __stack?.replace(/^Error(?=\n)/, () => String(__error));
             }
             throw __error;
         }
@@ -3629,7 +3670,7 @@ export class Mindoo extends UniffiAbstractObject {
         }
         catch (__error) {
             if (uniffiIsDebug && __error instanceof Error) {
-                __error.stack = __stack;
+                __error.stack = __stack?.replace(/^Error(?=\n)/, () => String(__error));
             }
             throw __error;
         }
@@ -3670,7 +3711,7 @@ export class Mindoo extends UniffiAbstractObject {
         }
         catch (__error) {
             if (uniffiIsDebug && __error instanceof Error) {
-                __error.stack = __stack;
+                __error.stack = __stack?.replace(/^Error(?=\n)/, () => String(__error));
             }
             throw __error;
         }
@@ -3700,7 +3741,7 @@ export class Mindoo extends UniffiAbstractObject {
         }
         catch (__error) {
             if (uniffiIsDebug && __error instanceof Error) {
-                __error.stack = __stack;
+                __error.stack = __stack?.replace(/^Error(?=\n)/, () => String(__error));
             }
             throw __error;
         }
@@ -3740,7 +3781,7 @@ export class Mindoo extends UniffiAbstractObject {
         }
         catch (__error) {
             if (uniffiIsDebug && __error instanceof Error) {
-                __error.stack = __stack;
+                __error.stack = __stack?.replace(/^Error(?=\n)/, () => String(__error));
             }
             throw __error;
         }
@@ -3770,7 +3811,7 @@ export class Mindoo extends UniffiAbstractObject {
         }
         catch (__error) {
             if (uniffiIsDebug && __error instanceof Error) {
-                __error.stack = __stack;
+                __error.stack = __stack?.replace(/^Error(?=\n)/, () => String(__error));
             }
             throw __error;
         }
@@ -3800,7 +3841,7 @@ export class Mindoo extends UniffiAbstractObject {
         }
         catch (__error) {
             if (uniffiIsDebug && __error instanceof Error) {
-                __error.stack = __stack;
+                __error.stack = __stack?.replace(/^Error(?=\n)/, () => String(__error));
             }
             throw __error;
         }
@@ -3921,6 +3962,9 @@ function uniffiEnsureInitialized() {
     }
     if (nativeModule().uniffi_mindoodb_rn_checksum_func_enter() !== 32816) {
         throw new UniffiInternalError.ApiChecksumMismatch("uniffi_mindoodb_rn_checksum_func_enter");
+    }
+    if (nativeModule().uniffi_mindoodb_rn_checksum_func_guest() !== 34347) {
+        throw new UniffiInternalError.ApiChecksumMismatch("uniffi_mindoodb_rn_checksum_func_guest");
     }
     if (nativeModule().uniffi_mindoodb_rn_checksum_func_has_tenant() !== 63569) {
         throw new UniffiInternalError.ApiChecksumMismatch("uniffi_mindoodb_rn_checksum_func_has_tenant");

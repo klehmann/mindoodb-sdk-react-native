@@ -30,6 +30,12 @@ export declare function enter(dir: string, password: string, server: string | un
     signal: AbortSignal;
 }): Promise<MindooLike | undefined>;
 /**
+ * What guests do with a link, see `App::guest`.
+ */
+export declare function guest(request: string, asyncOpts_?: {
+    signal: AbortSignal;
+}): Promise<string>;
+/**
  * Whether there is a tenant in this directory.
  */
 export declare function hasTenant(dir: string, asyncOpts_?: {
