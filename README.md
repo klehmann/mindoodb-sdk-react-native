@@ -4,7 +4,7 @@ MindooDB is a database that people share: documents and files that are on the de
 through a server that cannot read them. This package has all of it for React Native, with its own small library inside. No other
 program has to run on the device, and no account with anybody is needed.
 
-> **Early version.** Version 0.0.8 is for trying it out. Names may still change.
+> **Early version.** Version 0.0.9 is for trying it out. Names may still change.
 
 MindooDB has the [Apache License 2.0](LICENSE): apps with it can be sold, and need not be open. `THIRD-PARTY.txt` has the licences of what is
 built in, such as SQLCipher. Apps have to show these to people, usually on a page "Licences".
@@ -14,7 +14,7 @@ built in, such as SQLCipher. Apps have to show these to people, usually on a pag
 React Native with the new architecture (tested with 0.89), iOS 17, Android 8 (API level 26).
 
 ```sh
-npm install "git+https://github.com/klehmann/mindoodb-sdk-react-native.git#0.0.8" @ubjs/react-native@0.31.0-8
+npm install "git+https://github.com/klehmann/mindoodb-sdk-react-native.git#0.0.9" @ubjs/react-native@0.31.0-8
 cd ios && pod install
 ```
 
@@ -59,11 +59,11 @@ cd example && npm install && npm run android     # or: (cd ios && pod install) &
 
 An error inside of the library names its place in the source and comes to the app as an error like any other. Something worse, such as too little memory, ends the
 app, and the report of the phone has only addresses of this library. The files that turn them into functions and lines are at the
-[release](https://github.com/klehmann/mindoodb-sdk-react-native/releases/tag/0.0.8):
+[release](https://github.com/klehmann/mindoodb-sdk-react-native/releases/tag/0.0.9):
 
-- **iOS:** `mindoodb-react-native-0.0.8-dSYMs.zip`. Give them to Crashlytics, Sentry or whoever collects your reports. For Xcode, put those of the
+- **iOS:** `mindoodb-react-native-0.0.9-dSYMs.zip`. Give them to Crashlytics, Sentry or whoever collects your reports. For Xcode, put those of the
   platform into the folder `dSYMs` of the archive before you upload the app.
-- **Android:** `mindoodb-react-native-0.0.8-native-debug-symbols.zip`. Upload it for the version of your app in the Play Console (App bundle
+- **Android:** `mindoodb-react-native-0.0.9-native-debug-symbols.zip`. Upload it for the version of your app in the Play Console (App bundle
   explorer › Downloads › Native debug symbols), or ask for
   one address: `llvm-symbolizer --obj=arm64-v8a/libmindoodb_rn.so 0x11c520c`, a tool of the NDK.
 
@@ -71,6 +71,6 @@ app, and the report of the phone has only addresses of this library. The files t
 
 - The data is in the directory you name, as SQLite with SQLCipher. The password protects the private keys, from which the keys of
   the databases come. [Where it is, the format, another password, backups](GUIDE.md#your-data-on-the-device).
-- The library adds about 25 MB to an app for a phone.
+- The library adds about 26 MB to an app for a phone.
 - Everything runs on other threads; calls return promises and do not block JavaScript.
 - The types are in the package. `Tenant.database<Item>('…')` gives results the type of your documents.
